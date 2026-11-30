@@ -27,3 +27,16 @@ table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: .95re
 th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--line); }
 th { color: var(--muted); font-weight: 600; }
 footer { border-top: 1px solid var(--line); padding-top: 16px; padding-bottom: 32px; font-size: .9rem; color: var(--muted); }
+header a.brand { display: inline-flex; align-items: center; gap: 10px; }
+header a.brand img { display: block; }
+.hero { text-align: center; padding: 8px 0 12px; }
+.hero .sloth {
+  display: block; width: min(320px, 80vw); aspect-ratio: 720 / 680; margin: 0 auto;
+  object-fit: contain; background: transparent;
+  /* White-on-black video: screen blending drops the black over the page colour */
+  mix-blend-mode: screen;
+  -webkit-mask-image: linear-gradient(to bottom, #000 88%, transparent);
+  mask-image: linear-gradient(to bottom, #000 88%, transparent);
+}
+.hero h1 { margin-top: .2em; }
+.tagline { font-size: 1.25rem; color: var(--muted); margin: 0; }
