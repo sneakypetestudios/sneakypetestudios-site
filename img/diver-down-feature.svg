@@ -1,0 +1,45 @@
+<svg width="1024" height="500" viewBox="0 0 1024 500" xmlns="http://www.w3.org/2000/svg"><style>text{font-family:'DejaVu Sans Mono',Menlo,Consolas,monospace;font-weight:bold}</style>
+<defs>
+ <linearGradient id="sea" x1="0" y1="0" x2="0.15" y2="1">
+  <stop offset="0" stop-color="#174b8a"></stop><stop offset="0.55" stop-color="#0f3466"></stop><stop offset="1" stop-color="#0a1e3d"></stop>
+ </linearGradient>
+ <radialGradient id="glow" cx="0.5" cy="0.15" r="0.7"><stop offset="0" stop-color="#3b7bc4" stop-opacity="0.35"></stop><stop offset="1" stop-color="#3b7bc4" stop-opacity="0"></stop></radialGradient>
+ <radialGradient id="glass" cx="0.4" cy="0.35" r="0.75"><stop offset="0" stop-color="#1e4f87"></stop><stop offset="1" stop-color="#0a1f3d"></stop></radialGradient>
+ <radialGradient id="gold" cx="0.38" cy="0.3" r="0.8"><stop offset="0" stop-color="#f0c445"></stop><stop offset="0.6" stop-color="#ddac27"></stop><stop offset="1" stop-color="#c49416"></stop></radialGradient>
+ <linearGradient id="sand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9b77a"></stop><stop offset="1" stop-color="#b8945a"></stop></linearGradient>
+ <filter id="tglow" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur in="SourceAlpha" stdDeviation="5" result="b"></feGaussianBlur><feFlood flood-color="#0a2a5a"></feFlood><feComposite in2="b" operator="in" result="g"></feComposite><feMerge><feMergeNode in="g"></feMergeNode><feMergeNode in="g"></feMergeNode><feMergeNode in="SourceGraphic"></feMergeNode></feMerge></filter>
+ <filter id="soft"><feGaussianBlur stdDeviation="14"></feGaussianBlur></filter>
+ <symbol id="helmet" viewBox="0 0 512 512" overflow="visible">
+  <path d="M410 222 C 470 190, 490 130, 540 60" fill="none" stroke="#7d8590" stroke-width="30" stroke-linecap="round"></path>
+  <path d="M410 222 C 470 190, 490 130, 540 60" fill="none" stroke="#b9c0c8" stroke-width="9" stroke-dasharray="2 20" stroke-linecap="round"></path>
+  <path d="M116 378 Q256 345 396 378 L420 512 L92 512 Z" fill="#7a5c00"></path>
+  <path d="M116 378 Q256 345 396 378 L400 400 Q256 368 112 400 Z" fill="#8b6914"></path>
+  <circle cx="150" cy="430" r="11" fill="#d4a017"></circle><circle cx="256" cy="450" r="11" fill="#d4a017"></circle><circle cx="362" cy="430" r="11" fill="#d4a017"></circle>
+  <circle cx="256" cy="235" r="162" fill="#8b6914"></circle>
+  <circle cx="256" cy="232" r="150" fill="url(#gold)"></circle>
+  <path d="M150 160 Q190 100 262 90" fill="none" stroke="#f7e08a" stroke-width="13" stroke-linecap="round" opacity="0.75"></path>
+  <circle cx="125" cy="250" r="31" fill="#8b6914"></circle><circle cx="125" cy="250" r="20" fill="#153b68"></circle>
+  <circle cx="387" cy="250" r="31" fill="#8b6914"></circle><circle cx="387" cy="250" r="20" fill="#153b68"></circle>
+  <circle cx="256" cy="240" r="98" fill="#7a5c00"></circle>
+  <circle cx="256" cy="240" r="84" fill="#c49416"></circle>
+  <circle cx="256" cy="240" r="70" fill="url(#glass)"></circle>
+  <ellipse cx="226" cy="204" rx="22" ry="12" transform="rotate(-30 226 204)" fill="#6fa3d6" opacity="0.85"></ellipse>
+  <circle cx="210" cy="226" r="6" fill="#6fa3d6" opacity="0.8"></circle>
+  <rect x="250" y="168" width="12" height="144" fill="#7a5c00"></rect><rect x="184" y="234" width="144" height="12" fill="#7a5c00"></rect>
+  <g fill="#7a5c00"><circle cx="256" cy="160" r="8"></circle><circle cx="256" cy="320" r="8"></circle><circle cx="176" cy="240" r="8"></circle><circle cx="336" cy="240" r="8"></circle>
+  <circle cx="199" cy="183" r="7"></circle><circle cx="313" cy="183" r="7"></circle><circle cx="199" cy="297" r="7"></circle><circle cx="313" cy="297" r="7"></circle></g>
+ </symbol>
+ <symbol id="can" viewBox="0 0 40 70"><rect x="2" y="6" width="36" height="58" rx="5" fill="#c0392b"></rect><rect x="2" y="26" width="36" height="16" fill="#ecf0f1" opacity="0.9"></rect><rect x="5" y="0" width="30" height="8" rx="3" fill="#bdc3c7"></rect><rect x="5" y="62" width="30" height="8" rx="3" fill="#95a5a6"></rect></symbol>
+ <symbol id="bottle" viewBox="0 0 34 90"><rect x="11" y="0" width="12" height="10" rx="2" fill="#2e86de"></rect><path d="M12 10 h10 v12 q12 6 12 20 v42 q0 6 -6 6 h-22 q-6 0 -6 -6 v-42 q0 -14 12 -20z" fill="#7ed6df" opacity="0.75"></path><rect x="0" y="48" width="34" height="16" fill="#54a0ff" opacity="0.8"></rect></symbol>
+ <symbol id="bag" viewBox="0 0 60 70"><path d="M10 14 q-4 -12 6 -14 q4 8 0 14 M50 14 q4 -12 -6 -14 q-4 8 0 14" fill="none" stroke="#dfe6e9" stroke-width="4" opacity="0.7"></path><path d="M6 14 h48 q6 30 -2 54 h-44 q-8 -24 -2 -54z" fill="#dfe6e9" opacity="0.55"></path></symbol>
+ <symbol id="kelp" viewBox="0 0 40 120" overflow="visible"><path d="M20 120 C 5 90, 35 70, 18 40 C 8 22, 26 10, 20 0" fill="none" stroke="#1e7a46" stroke-width="10" stroke-linecap="round"></path><path d="M22 120 C 34 100, 12 80, 30 58" fill="none" stroke="#27935a" stroke-width="8" stroke-linecap="round"></path></symbol>
+</defs>
+
+<rect width="1024" height="500" fill="url(#sea)"></rect>
+<rect width="1024" height="500" fill="url(#glow)"></rect>
+<g fill="#ffffff" opacity="0.045">
+ <polygon points="120,0 210,0 300,500 170,500"></polygon><polygon points="330,0 380,0 520,500 430,500"></polygon>
+ <polygon points="640,0 720,0 880,500 760,500"></polygon><polygon points="800,0 850,0 1010,500 940,500"></polygon>
+</g>
+<g id="scene"><circle cx="270" cy="240" r="190" fill="#4d9be0" opacity="0.18" filter="url(#soft)"></circle><path d="M0 455 Q120 425 260 452 T520 448 T790 450 T1024 440 V500 H0Z" fill="url(#sand)"></path><ellipse cx="110" cy="462" rx="150" ry="34" fill="#2b5165"></ellipse><ellipse cx="520" cy="470" rx="170" ry="30" fill="#2b5165"></ellipse><ellipse cx="930" cy="465" rx="160" ry="34" fill="#2b5165"></ellipse><g transform="translate(40 385) rotate(0 11.55 35)" opacity="1"><use href="#kelp" width="23.1" height="70"></use></g><g transform="translate(180 400) rotate(0 9.075000000000001 27.5)" opacity="1"><use href="#kelp" width="18.150000000000002" height="55"></use></g><g transform="translate(455 393) rotate(0 10.23 31)" opacity="1"><use href="#kelp" width="20.46" height="62"></use></g><g transform="translate(590 405) rotate(0 8.25 25)" opacity="1"><use href="#kelp" width="16.5" height="50"></use></g><g transform="translate(870 389) rotate(0 10.89 33)" opacity="1"><use href="#kelp" width="21.78" height="66"></use></g><g transform="translate(985 403) rotate(0 8.58 26)" opacity="1"><use href="#kelp" width="17.16" height="52"></use></g><g transform="translate(140 95) rotate(0 135 135)" opacity="1"><use href="#helmet" width="270" height="270"></use></g><circle cx="318" cy="80" r="9" fill="#8fc3ea" fill-opacity="0.18" stroke="#a9d4f2" stroke-width="1.98" stroke-opacity="0.9"></circle><circle cx="345" cy="58" r="13" fill="#8fc3ea" fill-opacity="0.18" stroke="#a9d4f2" stroke-width="2.86" stroke-opacity="0.9"></circle><circle cx="372" cy="92" r="7" fill="#8fc3ea" fill-opacity="0.18" stroke="#a9d4f2" stroke-width="1.54" stroke-opacity="0.9"></circle><circle cx="330" cy="36" r="6" fill="#8fc3ea" fill-opacity="0.18" stroke="#a9d4f2" stroke-width="1.5" stroke-opacity="0.9"></circle><g transform="translate(780 360) rotate(25 13 23)" opacity="0.9"><use href="#can" width="26" height="46"></use></g><g transform="translate(112 150) rotate(-35 11 29)" opacity="0.85"><use href="#bottle" width="22" height="58"></use></g><g transform="translate(905 120) rotate(12 20 23)" opacity="0.8"><use href="#bag" width="40" height="46"></use></g><circle cx="880" cy="250" r="5" fill="#8fc3ea" fill-opacity="0.18" stroke="#a9d4f2" stroke-width="1.5" stroke-opacity="0.6"></circle><circle cx="560" cy="330" r="4" fill="#8fc3ea" fill-opacity="0.18" stroke="#a9d4f2" stroke-width="1.5" stroke-opacity="0.5"></circle><circle cx="960" cy="330" r="6" fill="#8fc3ea" fill-opacity="0.18" stroke="#a9d4f2" stroke-width="1.5" stroke-opacity="0.5"></circle><text x="680" y="225" font-size="76" fill="#e6f6ff" text-anchor="middle" filter="url(#tglow)" letter-spacing="1.52">DIVER DOWN</text><text x="680" y="263" font-size="16.72" fill="#6cc3e6" text-anchor="middle" letter-spacing="6.08">SNEAKY PETE STUDIOS</text><text x="680" y="304.8" font-size="19.38" fill="#ffd86b" text-anchor="middle" filter="url(#tglow)">DIVE DEEP. RECYCLE TRASH.</text><text x="680" y="340" font-size="19.4" fill="#ffd86b" text-anchor="middle" filter="url(#tglow)">UNLOCK NEW DIVING SUITS.</text></g>
+</svg>

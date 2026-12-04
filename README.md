@@ -22,3 +22,10 @@ The store buttons are designed to fit on the first screen of a phone, so add any
   Before launch, consider swapping in the official badge artwork (Apple: developer.apple.com/app-store/marketing/guidelines, Google: play.google.com/intl/en_us/badges).
 - **Browser version / online leaderboard:** links are already there with `hidden`. Set the `href` and delete `hidden` to show them.
 - Android visitors see Google Play first; everyone else sees the App Store first.
+
+## Design system ("Midnight Dive")
+All colors, fonts, spacing and radii are CSS custom properties at the top of `style.css` (`--color-*`, `--font-*`, `--space-*`, `--radius-*`). Use those instead of raw values.
+- **Colors:** Navy `#0b1d2e` background (also the `theme-color`), Panel `#12293f` cards, Line `#24425e` borders, Brass `#e7b14a` for buttons and links (never body text), Sonar `#5cc8e8` for small labels.
+- **Fonts:** Space Grotesk (headings), Inter (body), JetBrains Mono (labels/tags). They're self-hosted in `/fonts` (latin subset) so pages make no requests to Google; keep it that way, since the privacy policy doesn't mention a font service.
+- **Components:** `.btn .btn-primary`, `.btn .btn-secondary`, `.tag`, `.tag-brass`, `.card`, `.eyebrow`. The home page adds `.hero`, `.game` (a featured app or game) and `.panel`, and uses `<body class="wide">` for the 1160px layout; other pages keep the 720px reading width.
+- **Logo:** the white sloth on Navy. The animated mask plays once in the home hero.

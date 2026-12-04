@@ -4,10 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sneaky Pete Studios</title>
-<meta name="description" content="Sneaky Pete Studios creates digital experiences.">
+<meta name="description" content="Sneaky Pete Studios is an independent studio making apps and games. We create digital experiences.">
 <meta property="og:title" content="Sneaky Pete Studios">
-<meta property="og:description" content="We create digital experiences.">
+<meta property="og:description" content="Small studio. Sneaky good apps and games.">
 <meta property="og:image" content="https://sneakypetestudios.com/img/sloth.png">
+<link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
@@ -15,25 +17,63 @@
 <link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#0b1d2e">
 </head>
-<body>
-<header><a class="brand" href="/"><img src="/img/sloth-mark.png" alt="" width="34" height="32">Sneaky Pete Studios</a></header>
+<body class="wide">
+<header>
+  <a class="brand" href="/"><img src="/img/sloth-mark.png" alt="" width="40" height="38">Sneaky Pete Studios</a>
+  <nav aria-label="Main"><a href="#work">Work</a><a href="#studio">Studio</a><a href="#contact">Contact</a></nav>
+</header>
 <main>
   <section class="hero">
-    <video class="sloth" src="/img/sloth.mp4" poster="/img/sloth.png" autoplay muted playsinline
-           aria-label="Sneaky Pete Studios ninja sloth logo"></video>
-    <h1>Sneaky Pete Studios</h1>
-    <p class="tagline">We create digital experiences.</p>
+    <div class="hero-copy">
+      <p class="eyebrow">Independent app and game studio</p>
+      <h1>Small studio.<br>Sneaky good apps and games.</h1>
+      <p class="tagline">We create digital experiences: little apps and games with big hearts, built to be picked up in a minute and enjoyed for months.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="/diver-down/">Play Diver Down</a>
+        <a class="btn btn-secondary" href="#studio">Meet the studio</a>
+      </div>
+    </div>
+    <div class="hero-mark">
+      <div class="porthole">
+        <video class="sloth" src="/img/sloth.mp4" poster="/img/sloth.png" autoplay muted playsinline
+               aria-label="Sneaky Pete Studios ninja sloth logo"></video>
+      </div>
+    </div>
   </section>
 
-  <h2>Our work</h2>
-  <a class="card" href="/diver-down/">
-    <strong>Diver Down</strong>
-    <span>A mobile game: dive as deep as you can. Coming soon to iOS and Android &rarr;</span>
-  </a>
+  <section id="work" aria-labelledby="work-title">
+    <div class="section-head">
+      <h2 id="work-title">Our work</h2>
+      <span class="count">01 IN DEVELOPMENT</span>
+    </div>
+    <a class="game" href="/diver-down/">
+      <img src="/img/diver-down-feature.svg" alt="Diver Down key art: a brass diving helmet among floating trash" width="1024" height="500">
+      <div class="game-body">
+        <div class="tags"><span class="tag tag-brass">Coming soon</span><span class="tag">iOS · Android</span></div>
+        <h3>Diver Down</h3>
+        <p>Dive as deep as you can, dodge the deep-sea creatures and clean up the ocean. Recycle what you collect to unlock new diving suits.</p>
+        <span class="more">See the game →</span>
+      </div>
+    </a>
+  </section>
 
-  <h2>Contact</h2>
-  <p><a href="mailto:help@sneakypetestudios.com">help@sneakypetestudios.com</a></p>
+  <div class="panels">
+    <section class="panel" id="studio">
+      <p class="eyebrow">The studio</p>
+      <h2>Quiet hands, loud fun.</h2>
+      <p>Sneaky Pete Studios is an independent studio making small, polished apps and games for phones and the web.</p>
+    </section>
+    <section class="panel" id="contact">
+      <p class="eyebrow">Say hello</p>
+      <h2>Users, players, press and partners</h2>
+      <p>Bug reports, feedback or a hello, it all lands in one inbox.</p>
+      <p><a class="email" href="mailto:help@sneakypetestudios.com">help@sneakypetestudios.com</a></p>
+    </section>
+  </div>
 </main>
-<footer>&copy; 2026 Sneaky Pete Studios &middot; <a href="/privacy/">Privacy policies</a> &middot; <a href="/terms/">Terms of service</a></footer>
+<footer class="site-foot">
+  <span>© 2026 Sneaky Pete Studios</span>
+  <nav aria-label="Legal"><a href="/privacy/">Privacy policies</a><a href="/terms/">Terms of service</a></nav>
+</footer>
 </body>
 </html>
