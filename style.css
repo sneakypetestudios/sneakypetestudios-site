@@ -119,15 +119,17 @@ footer a:hover { color: var(--color-brass); }
 .section-head h2 { font-size: clamp(1.75rem, 3vw, 2.25rem); margin: 0; }
 .section-head .count { font: 500 .8rem var(--font-mono); letter-spacing: .08em; color: var(--color-muted); }
 .game {
-  display: flex; flex-wrap: wrap; background: var(--color-panel); border: 1px solid var(--color-line); border-radius: var(--radius-lg);
+  display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(300px, 1fr); align-items: center;
+  background: var(--color-panel); border: 1px solid var(--color-line); border-radius: var(--radius-lg);
   overflow: hidden; text-decoration: none; color: var(--color-text); transition: border-color .15s;
 }
 a.game:hover { border-color: var(--color-brass); color: var(--color-text); }
-.game img { flex: 999 1 520px; min-width: 0; width: 100%; aspect-ratio: 1024 / 500; object-fit: cover; display: block; }
-.game-body { flex: 1 1 320px; padding: var(--space-8); display: flex; flex-direction: column; gap: var(--space-4); justify-content: center; }
+/* Key art on the left, sized to its column and never cropped; details on the right */
+.game img { display: block; width: 100%; height: auto; aspect-ratio: 1024 / 500; }
+.game-body { padding: var(--space-6) var(--space-8); display: flex; flex-direction: column; gap: var(--space-3); justify-content: center; }
 .game-body .tags { display: flex; gap: 8px; flex-wrap: wrap; }
-.game-body h3 { font-size: 2rem; margin: 0; }
-.game-body p { margin: 0; color: var(--color-muted); }
+.game-body h3 { font-size: 1.75rem; margin: 0; }
+.game-body p { margin: 0; color: var(--color-muted); font-size: .95rem; line-height: 1.55; }
 .game-body .more { color: var(--color-brass); font-weight: 600; }
 .panels { display: flex; flex-wrap: wrap; gap: 20px; margin-top: var(--space-24); }
 .panel { flex: 1 1 300px; background: var(--color-navy); border: 1px solid var(--color-line); border-radius: var(--radius-lg); padding: var(--space-8); }
@@ -139,8 +141,7 @@ a.game:hover { border-color: var(--color-brass); color: var(--color-text); }
 .site-foot { display: flex; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; }
 .site-foot nav { display: flex; gap: 24px; flex-wrap: wrap; }
 @media (max-width: 900px) {
-  .game { flex-direction: column; }
-  .game img { flex: none; height: auto; }
+  .game { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 600px) {
   .wide header, .wide main, .wide footer { padding-left: 20px; padding-right: 20px; }
