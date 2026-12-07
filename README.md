@@ -14,7 +14,7 @@ Static site for Sneaky Pete Studios, served by GitHub Pages with the custom doma
 Copy `privacy/diver-down/` to `privacy/<app-slug>/` and `terms/diver-down/` to `terms/<app-slug>/`, edit them, and add a card to `index.html`, `privacy/index.html` and `terms/index.html`.
 
 ## When Diver Down's data use changes
-The privacy policy (Dec 4, 2026) covers AdMob interstitials with Google's consent message, RevenueCat + store purchases, and Play Games cloud save. It says the game is not directed at under-13s, so set Play Console's Target audience to 13+. Update `privacy/diver-down/index.html` **before** shipping a build that adds a rewarded ad network, analytics, crash reporting, Game Center cloud save, or tracking on iOS, bump "Last updated", and update the Play Data safety form and App Store privacy label to match.
+The privacy policy (Dec 4, 2026) covers AdMob interstitials with Google's consent message, RevenueCat + store purchases, Play Games cloud save, and the public Play Games leaderboard (Dec 6). It says the game is not directed at under-13s, so set Play Console's Target audience to 13+. Update `privacy/diver-down/index.html` **before** shipping a build that adds a rewarded ad network, analytics, crash reporting, Game Center cloud save, or tracking on iOS, bump "Last updated", and update the Play Data safety form and App Store privacy label to match.
 
 ## Diver Down page (`diver-down/index.html`)
 The store buttons are designed to fit on the first screen of a phone, so add anything new below them.
