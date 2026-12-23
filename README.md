@@ -18,7 +18,7 @@ The privacy policy (Dec 4, 2026) covers AdMob interstitials with Google's consen
 
 ## Diver Down page (`diver-down/index.html`)
 The store buttons are designed to fit on the first screen of a phone, so add anything new below them.
-- **Store links:** each button is a greyed-out `<div class="store soon">` until the app is live. To go live, change that `<div>` to `<a href="STORE URL">` (and `</div>` to `</a>`) and delete `soon` from the class. Comments in the file show where.
+- **Store links:** Google Play is live. The App Store button is still a greyed-out `<div class="store soon">` until the iPhone app is live. To turn it on, change that `<div>` to `<a href="STORE URL">` (and `</div>` to `</a>`) and delete `soon` from the class. A comment in the file shows where. Then update the tags on the game card in the home page (`index.html`).
   Before launch, consider swapping in the official badge artwork (Apple: developer.apple.com/app-store/marketing/guidelines, Google: play.google.com/intl/en_us/badges).
 - **Browser version / online leaderboard:** links are already there with `hidden`. Set the `href` and delete `hidden` to show them.
 - Android visitors see Google Play first; everyone else sees the App Store first.
