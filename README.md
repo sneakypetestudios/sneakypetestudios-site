@@ -19,7 +19,7 @@ The privacy policy (Dec 4, 2026) covers AdMob interstitials with Google's consen
 ## Home page and Diver Down page
 These two are full-screen "swipe" pages: each swipe, scroll or arrow key moves one screen. They're plain HTML, CSS and JavaScript with no build step.
 - **Files:** `screens.css` and `screens.js` run both pages. `home.css` and `home.js` add the home page's art and ninja sloth intro. `diver-down/diver-down.css` adds the Diver Down page's art. The drawings are in `/art`, and the intro's sound is `/audio/intro.mp3`.
-- **Screens:** each `<section class="w-p">` is one screen, and its `id` is what the dots and menu point to with `data-go`. To add one, add the section, a dot, and a menu link if it needs one, and raise the `z-index` of the screens after it. Links such as `/#work` and `/#contact` open on that screen; the menus on the privacy, terms and 404 pages use them.
+- **Screens:** each `<section class="w-p">` is one screen, and its `id` is what the dots and the Contact menu link point to with `data-go`. The Diver Down menu link opens its own page. To add one, add the section, a dot, and a menu link if it needs one, and raise the `z-index` of the screens after it. Links such as `/#work` and `/#contact` open on that screen; the menus on the privacy, terms and 404 pages use them.
 - **Sizes:** use `svh`, not `vh`, so nothing hides behind a phone's address bar. Check changes on a small phone (360 x 560) and a phone held sideways (667 x 331) too.
 - **Without JavaScript** the screens stack up and scroll. With "reduce motion" on, nothing moves.
 - **Font:** Figtree, self-hosted. **Colors:** Navy `#0b1d2e` for buttons and dark text, white on the sea and night scenes.
