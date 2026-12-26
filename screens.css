@@ -1,0 +1,361 @@
+/* Full-screen "swipe" pages: the home page and the Diver Down page. The other pages use style.css.
+   Each .w-p is one screen. screens.js marks them w-past, w-on or w-next, and sets data-at on .w-root to the id of the screen showing.
+   Inside a screen: .w-t text fades up, .w-a art settles in, .w-l is a layer that slides by --d as the screens change,
+   .w-band is a full-width strip of scenery (--h height, --q its width-to-height ratio).
+   Sizes use svh (the screen height with the phone's address bar showing), so nothing hides behind the bar. */
+@font-face {
+  font-family: Figtree;
+  font-style: normal;
+  font-weight: 300 900;
+  font-display: swap;
+  src: url(/fonts/figtree.woff2) format("woff2");
+}
+html {
+  background: #0b1d2e;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+}
+a {
+  color: inherit;
+}
+a:hover {
+  color: inherit;
+}
+.w-p {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  transition:
+    transform 0.95s cubic-bezier(0.7, 0, 0.2, 1),
+    visibility 0s;
+}
+.w-next {
+  transform: translateY(100%);
+  visibility: hidden;
+  transition-delay: 0s, 0.95s;
+}
+.w-past {
+  transform: translateY(-22%);
+  visibility: hidden;
+  transition-delay: 0s, 0.95s;
+}
+.w-t {
+  transition:
+    opacity 0.6s ease 0.1s,
+    transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 0.1s;
+}
+.w-on .w-t {
+  transition-delay: 0.45s;
+}
+.w-on .w-t2 {
+  transition-delay: 0.58s;
+}
+.w-on .w-t3 {
+  transition-delay: 0.7s;
+}
+.w-next .w-t,
+.w-past .w-t {
+  opacity: 0;
+  transform: translateY(34px);
+}
+.w-a {
+  transition: transform 1.3s cubic-bezier(0.2, 0.7, 0.2, 1) 0.15s;
+}
+.w-next .w-a {
+  transform: translateY(16svh) scale(0.86);
+}
+.w-past .w-a {
+  transform: scale(1.08);
+}
+.w-l {
+  position: absolute;
+  transition: transform 1.25s cubic-bezier(0.3, 0.6, 0.2, 1) 0.1s;
+}
+.w-next .w-l {
+  transform: translateY(var(--d));
+}
+.w-past .w-l {
+  transform: translateY(calc(var(--d) * -0.6));
+}
+.w-band {
+  --w: max(100vw, calc(var(--h) * var(--q)));
+  height: var(--h);
+  width: var(--w);
+  max-width: none;
+  left: 50%;
+  margin-left: calc(var(--w) * -0.5);
+  object-fit: fill;
+  display: block;
+}
+.w-b:hover {
+  opacity: 0.86;
+}
+.w-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  box-sizing: border-box;
+  padding: 0 26px;
+  border-radius: 25px;
+  font-size: 17px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.w-h {
+  margin: 0;
+  font-size: clamp(42px, min(6.4vw, 10svh), 88px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+.w-sub {
+  margin: 14px 0 0;
+  font-size: clamp(19px, 1.8vw, 24px);
+  text-wrap: balance;
+}
+@keyframes bob {
+  from {
+    transform: translateY(-7px) rotate(var(--r0, -1.5deg));
+  }
+  to {
+    transform: translateY(9px) rotate(var(--r1, 1.5deg));
+  }
+}
+@keyframes sway {
+  from {
+    transform: rotate(-2.2deg);
+  }
+  to {
+    transform: rotate(2.2deg);
+  }
+}
+@keyframes ray {
+  from {
+    opacity: 0.35;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes bub {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  8% {
+    opacity: 0.9;
+  }
+  85% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateY(-78svh);
+    opacity: 0;
+  }
+}
+@keyframes swim {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-46px);
+  }
+}
+.bob {
+  animation: bob 6s ease-in-out infinite alternate;
+}
+.sway {
+  animation: sway 5s ease-in-out infinite alternate;
+  transform-origin: 50% 100%;
+}
+.ray {
+  position: absolute;
+  top: -12%;
+  height: 105%;
+  transform-origin: 50% 0;
+  background: linear-gradient(rgba(190, 234, 255, 0.34), rgba(190, 234, 255, 0));
+  clip-path: polygon(34% 0, 66% 0, 100% 100%, 0 100%);
+  animation: ray 5s ease-in-out infinite alternate;
+}
+.bub {
+  position: absolute;
+  border-radius: 50%;
+  border: 2px solid rgba(215, 243, 255, 0.85);
+  background: rgba(190, 234, 255, 0.16);
+  box-sizing: border-box;
+  animation: bub 9s linear infinite;
+}
+
+.w-p:not(.w-on) * {
+  animation-play-state: paused !important;
+}
+/* Header, dots and the arrow to the next screen */
+.w-head {
+  position: absolute;
+  z-index: 9;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 64px;
+  padding: 0 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #fff;
+}
+.w-name {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font:
+    600 18px Figtree,
+    -apple-system,
+    sans-serif;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.w-down {
+  position: absolute;
+  z-index: 9;
+  bottom: 14px;
+  left: 50%;
+  margin-left: -22px;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: none;
+  color: #fff;
+  cursor: pointer;
+  transition:
+    opacity 0.4s,
+    visibility 0.4s;
+}
+
+.dots {
+  position: absolute;
+  z-index: 9;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+}
+.dots button {
+  width: 32px;
+  height: 36px;
+  border: 0;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: inherit;
+}
+.dots span {
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 4px;
+  background: currentColor;
+  opacity: 0.5;
+  transition:
+    height 0.4s ease,
+    opacity 0.4s ease;
+}
+.dots [aria-current="true"] span {
+  height: 24px;
+  opacity: 1;
+}
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
+}
+.w-root:focus {
+  outline: none;
+}
+
+.w-root {
+  position: relative;
+  height: 100svh;
+  min-height: 320px;
+  overflow: hidden;
+  touch-action: pinch-zoom;
+  background: #0b1d2e;
+  font-family:
+    Figtree,
+    -apple-system,
+    system-ui,
+    sans-serif;
+  font-size: 19px;
+  line-height: 1.45;
+}
+/* Keeps a screen change from animating, for links that open on a later screen */
+.w-cut * {
+  transition: none !important;
+}
+@media (max-width: 760px) and (min-height: 441px), (max-aspect-ratio: 4/5) {
+  .w-foot {
+    justify-content: center !important;
+  }
+  .deskonly {
+    display: none !important;
+  }
+  .dots {
+    right: 0;
+  }
+  .w-h {
+    font-size: clamp(38px, 11vw, 72px);
+  }
+}
+@media (max-width: 374px) {
+  .w-head {
+    padding: 0 20px;
+  }
+}
+/* Phones held sideways: no room for the arrow */
+@media (max-height: 440px) {
+  .w-down {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .w-root * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* Without JavaScript the screens are stacked and the page scrolls like any other. */
+html:not(.js) .w-root {
+  height: auto;
+  overflow: visible;
+  touch-action: auto;
+}
+html:not(.js) .w-p {
+  position: relative;
+  height: 100svh;
+  min-height: 440px;
+  transform: none;
+  visibility: visible;
+}
+html:not(.js) .w-p .w-t,
+html:not(.js) .w-p .w-l,
+html:not(.js) .w-p .w-a {
+  opacity: 1;
+  transform: none;
+}
+html:not(.js) .dots,
+html:not(.js) .w-down {
+  display: none;
+}

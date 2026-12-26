@@ -2,87 +2,163 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Diver Down: Into the Abyss – Sneaky Pete Studios</title>
-<meta name="description" content="Diver Down: dive as deep as you can, dodge the deep-sea creatures and clean up the ocean. A mobile game by Sneaky Pete Studios.">
-<meta property="og:title" content="Diver Down: Into the Abyss">
-<meta property="og:description" content="Dive as deep as you can. A mobile game by Sneaky Pete Studios.">
-<meta property="og:image" content="https://sneakypetestudios.com/img/diver-down-icon-512.png">
-<meta property="og:url" content="https://sneakypetestudios.com/diver-down/">
+<meta name="description" content="Diver Down: dive as deep as you can, swim the gaps, dodge the deep-sea creatures and clean up the ocean. Out now on Google Play, coming soon to iOS.">
 <link rel="canonical" href="https://sneakypetestudios.com/diver-down/">
-<link rel="stylesheet" href="/style.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sneaky Pete Studios">
+<meta property="og:title" content="Diver Down: Into the Abyss">
+<meta property="og:description" content="Dive as deep as you can. Out now on Google Play.">
+<meta property="og:url" content="https://sneakypetestudios.com/diver-down/">
+<meta property="og:image" content="https://sneakypetestudios.com/img/share-diver-down.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A dive boat on the surface, with a red tentacle and green eyes in the dark water below">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/screens.css">
+<link rel="stylesheet" href="/diver-down/diver-down.css">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#0b1d2e">
-<style>
-  /* Diver Down landing page. Everything people need (the store buttons) sits
-     in the first screen on a phone, so keep anything new below .get. */
-  body { background: linear-gradient(#0f2c4a, var(--bg) 70%) fixed; }
-  .dd { text-align: center; padding-top: 8px; padding-bottom: 32px; max-width: 440px; }
-  .dd .icon { display: block; width: 120px; height: 120px; margin: 0 auto; border-radius: 26px;
-              box-shadow: 0 8px 28px rgba(0,0,0,.45); }
-  .dd h1 { font-size: 2.2rem; margin: .45em 0 .1em; }
-  .dd .tagline { font-size: 1.05rem; margin: 0 0 22px; }
-  .get { display: grid; gap: 12px; }
-  .store {
-    display: flex; align-items: center; gap: 14px; min-height: 60px; padding: 8px 18px;
-    background: #000; color: #fff; border: 1.5px solid #a6a6a6; border-radius: 14px;
-    text-decoration: none; text-align: left; line-height: 1.15;
-  }
-  .store svg { flex: none; width: 30px; height: 30px; fill: currentColor; }
-  .store small { display: block; font-size: .75rem; letter-spacing: .02em; }
-  .store b { display: block; font-size: 1.35rem; font-weight: 600; }
-  a.store:active { transform: scale(.98); }
-  /* Not released yet: shown greyed out with a "Coming soon" label */
-  .store.soon { opacity: .6; border-style: dashed; cursor: default; }
-  .store.soon::after { content: "Coming soon"; margin-left: auto; font-size: .72rem; font-weight: 600;
-    color: var(--accent); border: 1px solid var(--accent); border-radius: 99px; padding: 3px 9px; white-space: nowrap; }
-  .alt { display: block; min-height: 52px; line-height: 52px; border-radius: 14px; font-weight: 600;
-         text-decoration: none; background: var(--panel); border: 1px solid var(--line); color: var(--text); }
-  [hidden] { display: none !important; }
-  .about { margin-top: 30px; color: var(--muted); font-size: .98rem; }
-  .dd-foot { text-align: center; }
-  @media (max-height: 600px) { .dd .icon { width: 88px; height: 88px; border-radius: 20px; } .dd h1 { font-size: 1.8rem; } }
-</style>
+<script>
+  // "js" turns the page into full screens (without it they simply scroll).
+  document.documentElement.className = 'js';
+</script>
 </head>
 <body>
-<header><a class="brand" href="/"><img src="/img/sloth-mark.png" alt="" width="40" height="38">Sneaky Pete Studios</a><nav aria-label="Main"><a href="/#work">Work</a><a href="/#studio">Studio</a><a href="/#contact">Contact</a></nav></header>
-<main class="dd">
-  <img class="icon" src="/img/diver-down-icon.png" alt="Diver Down app icon" width="120" height="120">
-  <h1>Diver Down: Into the Abyss</h1>
-  <p class="tagline muted">Dive as deep as you can.</p>
+<div class="w-root" role="region" data-at="surface" tabindex="0" aria-label="Diver Down. Swipe, scroll or use the arrow keys to dive through the game's zones.">
 
-  <div class="get" id="get">
-    <!-- APP STORE. When it's live: change <div ...> to <a href="https://apps.apple.com/app/idXXXXXXXXXX" ...>,
-         </div> to </a>, and remove the word "soon" from the class. -->
-    <div class="store soon" id="ios" aria-label="Diver Down on the App Store (coming soon)">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.8 1.2 1.8 2.6 3.1 2.5 1.3 0 1.7-.8 3.3-.8 1.5 0 1.9.8 3.3.8 1.4 0 2.2-1.2 3.100-2.500 1-1.400 1.400-2.800 1.400-2.900-.1 0-2.600-1-2.600-4zM13.900 5c.700-.800 1.200-2 1-3.100-1 0-2.200.700-2.900 1.500-.6.700-1.200 1.900-1 3 1.100.1 2.200-.6 2.900-1.400z"/></svg>
-      <span><small>Download on the</small><b>App Store</b></span>
+  <section id="surface" class="w-p w-on" aria-label="Surface" style="z-index:1;background:linear-gradient(#2f93d1,#8fd2ee 46%,#dff4f7 62%);color:#fff;text-align:center">
+    <div class="w-l deskonly" style="--d:6svh;left:47vw;top:11svh"><img class="wash" src="/art/cloud.svg" alt="" style="height:10svh;opacity:.8;display:block;animation-duration:22s"></div>
+    <div class="w-l su-cloud" style="--d:9svh;right:5vw;top:15svh"><img class="wash" src="/art/cloud.svg" alt="" style="height:14svh;opacity:.9;display:block;animation-duration:28s"></div>
+    <img class="w-l w-band wash" src="/art/wave-b.svg" alt="" style="--d:14svh;top:33svh;--h:11svh;--q:12;width:115%;left:50%">
+    <div class="w-l su-boat" style="--d:20svh"><div class="bob" style="--r0:-2deg;--r1:2deg;position:relative"><img src="/art/diver.svg" alt="Diver on deck, ready to jump" style="position:absolute;left:66%;bottom:45%;width:13%"><img src="/art/boat.svg" alt="Dive boat flying a diver down flag" style="display:block;width:100%;position:relative"></div></div>
+    <div class="w-l" style="--d:30svh;left:-90px;right:-90px;top:36svh;bottom:-10svh"><div class="wash" style="position:absolute;inset:0;animation-duration:4.500s"><img src="/art/wave-a.svg" alt="" style="display:block;width:100%;height:10svh;object-fit:fill"><div style="margin-top:-1px;height:66svh;background:linear-gradient(#2f9fd4,#1a7ab5 28%,#0e4d85 62%,#082a55)"></div></div></div>
+    <div class="su-dark" style="position:absolute;inset:0;pointer-events:none"></div>
+    <div class="w-l su-tent" style="--d:60svh"><div style="height:100%;transform:scaleX(-1)"><img class="sway" src="/art/tentacle-red.svg" alt="A red squid arm reaching up out of the dark" style="height:100%;display:block;max-width:none;animation-duration:6s"></div></div>
+    <div class="w-l su-eyes" style="--d:26svh"><div style="opacity:.5"><img src="/art/eyes.svg" alt="Two faint green eyes in the deep" style="width:100%;display:block;animation:blink 7s ease-in-out infinite"></div></div>
+    <div class="w-t su-t" style="position:absolute;z-index:3;left:0;right:0;padding:0 24px"><h1 class="w-h" style="font-size:clamp(50px,min(8vw,13svh),112px);text-shadow:0 2px 24px rgba(8,58,100,.35)">Diver Down</h1><p class="w-sub" style="font-weight:600;font-size:clamp(20px,2vw,27px);margin-top:10px;text-shadow:0 1px 14px rgba(8,58,100,.55)">Into the Abyss</p></div>
+    <div class="w-t w-t2 su-b" style="position:absolute;z-index:3;left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:8px;padding:0 24px"><a class="w-b w-btn" href="https://play.google.com/store/apps/details?id=com.sneakypetestudios.diverdown" style="min-width:250px;background:#fff;color:#0b1d2e">Get it on Google Play</a><span style="font-size:15px;font-weight:600">Coming soon to iOS</span></div>
+  </section>
+
+  <section id="sunlit" class="w-p w-next" aria-label="Sunlit zone" style="z-index:2;background:radial-gradient(90% 70% at 50% -8%,#7ad8f3,#36a3d8 36%,#1a78b4 66%,#0f558c);color:#fff">
+    <div class="deskonly"><div class="ray" style="left:2%;width:34svh;transform:rotate(16deg);animation-duration:5s"></div>
+    <div class="ray" style="left:20%;width:22svh;transform:rotate(9deg);animation-duration:6.5s"></div>
+    <div class="ray" style="left:40%;width:46svh;transform:rotate(2deg);animation-duration:5.6s"></div>
+    <div class="ray" style="left:62%;width:24svh;transform:rotate(-7deg);animation-duration:7s"></div>
+    <div class="ray" style="left:80%;width:40svh;transform:rotate(-15deg);animation-duration:5.2s"></div></div>
+    <div class="phoneonly" style="position:absolute;inset:0;background:linear-gradient(#4aa9dc,#a5dcf2 11svh,#d8f1f7 40svh)"></div>
+    <div class="w-l phoneonly" style="--d:12svh;left:4vw;top:29svh"><img class="wash" src="/art/cloud.svg" alt="" style="height:5svh;opacity:.8;display:block;animation-duration:22s"></div>
+    <div class="w-l phoneonly" style="--d:26svh;left:-90px;right:-90px;top:calc(var(--wl) - 1.500svh);bottom:-10svh"><div class="wash" style="position:absolute;inset:0;animation-duration:4.500s"><img src="/art/wave-a.svg" alt="" style="display:block;width:100%;height:5svh;object-fit:fill"><div style="position:relative;overflow:hidden;margin-top:-1px;height:90svh;background:linear-gradient(#2f9fd4,#1b7fbb 30%,#0f558c 75%)"><div style="position:absolute;inset:0;opacity:.6;-webkit-mask-image:linear-gradient(transparent,#000 16svh);mask-image:linear-gradient(transparent,#000 16svh)"><div class="ray" style="left:2%;width:34svh;transform:rotate(16deg);animation-duration:5s"></div>
+    <div class="ray" style="left:20%;width:22svh;transform:rotate(9deg);animation-duration:6.5s"></div>
+    <div class="ray" style="left:40%;width:46svh;transform:rotate(2deg);animation-duration:5.6s"></div>
+    <div class="ray" style="left:62%;width:24svh;transform:rotate(-7deg);animation-duration:7s"></div>
+    <div class="ray" style="left:80%;width:40svh;transform:rotate(-15deg);animation-duration:5.2s"></div></div></div></div></div>
+    <img class="w-l w-band" src="/art/reef-far.svg" alt="" style="--d:10svh;bottom:0;--h:44svh;--q:4.6154;opacity:.5">
+    <div class="w-l deskonly" style="--d:14svh;left:8vw;top:15svh"><img src="/art/school.svg" alt="" style="height:16svh;display:block;animation:swim 9s ease-in-out infinite alternate"></div>
+    <img class="w-l w-band" src="/art/reef-mid.svg" alt="" style="--d:18svh;bottom:-6svh;--h:38svh;--q:4.6154;opacity:.75">
+    <div class="w-l deskonly" style="--d:-30svh;left:35vw;top:-38svh"><img src="/art/post-low.svg" alt="" style="height:62svh;display:block;transform:scaleY(-1)"></div><div class="w-l deskonly" style="--d:40svh;left:35vw;top:74svh"><img src="/art/post-low.svg" alt="Gate posts with a gap to swim through" style="height:62svh;display:block"></div>
+    <div class="w-l deskonly" style="--d:-30svh;right:12vw;top:-46svh"><img src="/art/post-low.svg" alt="" style="height:62svh;display:block;transform:scaleY(-1)"></div><div class="w-l deskonly" style="--d:40svh;right:12vw;top:68svh"><img src="/art/post-low.svg" alt="" style="height:62svh;display:block"></div>
+    <div class="w-l deskonly" style="--d:22svh;left:7vw;top:73svh"><img class="bob" src="/art/manta.svg" alt="Manta ray" style="height:22svh;display:block;animation-duration:7s"></div>
+    <div class="w-l d-puf" style="--d:26svh;right:1.500vw;top:70svh"><img class="bob" src="/art/puffer.svg" alt="Pufferfish" style="height:14svh;display:block"></div>
+    <div class="w-l d-jel" style="--d:34svh;left:55vw;top:78svh"><img class="bob" src="/art/jelly.svg" alt="Jellyfish" style="height:20svh;display:block;animation-duration:7.500s"></div>
+    <div class="deskonly"><span class="bub" style="left:calc(50% + -13svh);top:62svh;width:14px;height:14px;animation-duration:8.2s;animation-delay:-1.1s"></span>
+    <span class="bub" style="left:calc(50% + -10svh);top:70svh;width:24px;height:24px;animation-duration:9.0s;animation-delay:-1.7s"></span>
+    <span class="bub" style="left:calc(50% + -16svh);top:76svh;width:10px;height:10px;animation-duration:7.3s;animation-delay:-4.4s"></span>
+    <span class="bub" style="left:calc(50% + 15svh);top:66svh;width:18px;height:18px;animation-duration:11.6s;animation-delay:-8.8s"></span>
+    <span class="bub" style="left:calc(50% + 18svh);top:74svh;width:11px;height:11px;animation-duration:10.8s;animation-delay:-2.4s"></span>
+    <span class="bub" style="left:calc(50% + 12svh);top:80svh;width:26px;height:26px;animation-duration:9.7s;animation-delay:-3.0s"></span>
+    <span class="bub" style="left:calc(50% + -52svh);top:84svh;width:16px;height:16px;animation-duration:7.9s;animation-delay:-1.2s"></span>
+    <span class="bub" style="left:calc(50% + -58svh);top:88svh;width:22px;height:22px;animation-duration:8.1s;animation-delay:-10.2s"></span>
+    <span class="bub" style="left:calc(50% + 55svh);top:86svh;width:14px;height:14px;animation-duration:11.1s;animation-delay:-8.9s"></span>
+    <span class="bub" style="left:calc(50% + 60svh);top:80svh;width:20px;height:20px;animation-duration:11.0s;animation-delay:-2.1s"></span>
+    <span class="bub" style="left:calc(50% + -30svh);top:90svh;width:12px;height:12px;animation-duration:8.5s;animation-delay:-6.9s"></span>
+    <span class="bub" style="left:calc(50% + 33svh);top:88svh;width:16px;height:16px;animation-duration:10.7s;animation-delay:-9.4s"></span></div>
+    <div class="w-l phoneonly g-top" style="--d:10svh"><img src="/art/post-top.svg" alt="Gate posts with a gap to swim through" style="height:100%;display:block"></div>
+    <div class="w-l phoneonly g-low" style="--d:44svh"><img src="/art/post-low.svg" alt="" style="height:100%;display:block"></div>
+    <div class="w-l phoneonly" style="--d:44svh;left:0;right:0;bottom:0;height:9svh;overflow:hidden"><div style="position:absolute;left:0;right:0;bottom:0;height:27svh;background:url(/art/floor.svg) 0 100%/90svh 27svh repeat-x"></div></div>
+    <div class="w-l phoneonly" style="--d:16svh;left:7vw;top:calc(var(--wl) + 8svh)"><img src="/art/school.svg" alt="" style="height:8svh;display:block;opacity:.8;animation:swim 9s ease-in-out infinite alternate"></div>
+    <div class="w-l phoneonly g-div" style="--d:20svh"><div class="bob" style="--r0:-4deg;--r1:7deg;animation-duration:2.400s"><img src="/art/diver.svg" alt="The diver lining up with the gap" style="height:calc(20*var(--u));display:block;filter:drop-shadow(0 0 18px rgba(255,216,90,.6))"></div><span class="trail" style="top:4svh;width:13px;height:13px"></span><span class="trail" style="top:7svh;width:8px;height:8px;animation-delay:-1.300s"></span><span class="trail" style="top:6svh;width:16px;height:16px;animation-delay:-2.500s"></span></div>
+    <div class="d-ph deskonly" style="right:5vw"><div class="d-mid"><div class="w-a"><div class="d-in"><div class="d-frame"><img src="/art/shot-sunlit.jpg" alt="Gameplay in the Sunlit zone: the diver nears a gate as a pufferfish drifts by"></div></div></div></div></div>
+    <div class="d-txt d-sky" style="left:6vw"><h2 class="w-t w-h">Swim the gaps.</h2><p class="w-t w-t2">Avoid the sea creatures and make it through the gates. Time a leap out of the water and you clear a gate entirely.</p></div>
+  </section>
+
+  <section id="twilight" class="w-p w-next" aria-label="Twilight zone" style="z-index:3;background:radial-gradient(90% 80% at 50% -10%,#1f6fa3,#134b7c 45%,#0a2c52);color:#fff">
+    <div style="opacity:.45"><div class="ray" style="left:2%;width:34svh;transform:rotate(16deg);animation-duration:5s"></div>
+    <div class="ray" style="left:20%;width:22svh;transform:rotate(9deg);animation-duration:6.5s"></div>
+    <div class="ray" style="left:40%;width:46svh;transform:rotate(2deg);animation-duration:5.6s"></div>
+    <div class="ray" style="left:62%;width:24svh;transform:rotate(-7deg);animation-duration:7s"></div>
+    <div class="ray" style="left:80%;width:40svh;transform:rotate(-15deg);animation-duration:5.2s"></div></div>
+    <img class="w-l w-band" src="/art/reef-far.svg" alt="" style="--d:12svh;bottom:6svh;--h:46svh;--q:4.6154;opacity:.35">
+    <div class="w-l tw-f tw-a" style="--d:24svh;left:4vw;top:26svh"><img class="bob" src="/art/bag.svg" alt="" style="--r0:-12deg;--r1:4deg;height:11svh;opacity:.7;display:block"></div>
+    <div class="w-l tw-f tw-b" style="--d:30svh;right:9vw;top:20svh"><img class="bob" src="/art/msg.svg" alt="Message in a bottle" style="--r0:24deg;--r1:36deg;height:15svh;display:block"></div>
+    <div class="w-l tw-f tw-c" style="--d:20svh;left:17vw;top:14svh"><img class="bob" src="/art/can.svg" alt="" style="--r0:-30deg;--r1:-16deg;height:8svh;opacity:.8;display:block"></div>
+    <img class="w-l w-band" src="/art/seabed.svg" alt="" style="--d:30svh;bottom:0;--h:25svh;--q:5.2174;filter:brightness(.62) saturate(.8)">
+    <div class="w-l tw-m" style="--d:36svh;left:0;right:0;bottom:12svh;height:44svh">
+      <div style="position:absolute;left:0;right:0;bottom:0;height:var(--belt);overflow:hidden;background:#1c2c3c"><div class="belt" style="position:absolute;left:-220px;right:0;top:0;height:46px;background:url(/art/belt.svg) 0 0/200px 35px repeat-x"></div></div>
+      <img class="ride" src="/art/can.svg" alt="" style="--p:0.72;height:calc(0.9*var(--it));animation-delay:-7.2s"><img class="ride" src="/art/bottle.svg" alt="" style="--p:0.45;height:calc(1.1*var(--it));animation-delay:-4.8s"><img class="ride" src="/art/bag.svg" alt="" style="--p:0.2;height:calc(1*var(--it));animation-delay:-2.4s"><img class="ride" src="/art/msg.svg" alt="" style="--p:-0.05;height:calc(1.15*var(--it));animation-delay:-0s">
+      <div class="pay"><span class="px" style="--fx:1;--fy:1;--k:0.30;animation-delay:0.25s"><img class="py" src="/art/coin.svg" alt="" style="animation-delay:0.25s"></span><span class="px" style="--fx:0.86;--fy:0.93;--k:0.45;animation-delay:0.42s"><img class="py" src="/art/coin.svg" alt="" style="animation-delay:0.42s"></span><span class="px" style="--fx:1.08;--fy:0.84;--k:0.60;animation-delay:0.59s"><img class="py" src="/art/coin.svg" alt="" style="animation-delay:0.59s"></span><span class="px" style="--fx:0.94;--fy:1.06;--k:0.75;animation-delay:0.76s"><img class="py" src="/art/coin.svg" alt="" style="animation-delay:0.76s"></span><span class="px" style="--fx:1.02;--fy:0.9;--k:0.90;animation-delay:0.93s"><img class="py" src="/art/coin.svg" alt="" style="animation-delay:0.93s"></span></div>
+      <img class="tw-s" src="/art/sorter.svg" alt="The Sort-O-Matic, turning trash into coins" style="position:absolute;height:min(44svh,82vw);left:50%;margin-left:calc(min(44svh,82vw)*-.553);bottom:-1svh">
     </div>
+    <div class="d-c" style="top:12svh"><h2 class="w-t w-h">Clean up as you go.</h2><p class="w-t w-t2">Exchange bottles, cans and bags you collect at the recycle center for coins to be used in the shop.</p></div>
+  </section>
 
-    <!-- GOOGLE PLAY. Live since Dec 23, 2026. -->
-    <a class="store" id="android" href="https://play.google.com/store/apps/details?id=com.sneakypetestudios.diverdown" aria-label="Get Diver Down on Google Play">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.6c-.3.3-.4.7-.4 1.2v16.4c0 .5.1.9.4 1.2l9.2-9.4L4 2.6zm10.300 10.400 2.600 2.700-11 6.300c-.4.2-.8.3-1.100.2L14.300 13zm0-2L4.800 1.800c.3-.1.700 0 1.100.2l11 6.300-2.600 2.700zm3.900-2.200 3.100 1.800c.9.500.9 1.300 0 1.800l-3.100 1.800L15.400 12l2.800-3.200z"/></svg>
-      <span><small>Get it on</small><b>Google Play</b></span>
-    </a>
+  <section id="midnight" class="w-p w-next" aria-label="Midnight zone" style="z-index:4;background:radial-gradient(80% 90% at 30% 0,#12385f,#0a1f3d 45%,#050f22);color:#fff">
+    <img class="w-l w-band" src="/art/reef-mid.svg" alt="" style="--d:14svh;bottom:0;--h:36svh;--q:4.6154;opacity:.28">
+    <div class="w-l" style="--d:10svh;left:0;top:0;width:100%;height:100%"><div style="position:absolute;left:calc(30vw - 75svh);top:-25svh;width:150svh;height:150svh;border-radius:50%;background:radial-gradient(closest-side,rgba(63,130,214,.55),rgba(63,130,214,.18) 50%,rgba(63,130,214,0));animation:glow 3.500s ease-in-out infinite alternate"></div></div>
+    <div class="w-l deskonly" style="--d:18svh;left:62vw;top:8svh"><img class="bob" src="/art/jelly.svg" alt="Glowing jellyfish" style="height:19svh;display:block;filter:drop-shadow(0 0 22px #5cc8e8)"></div>
+    <div class="w-l deskonly" style="--d:24svh;left:91vw;top:22svh"><img class="bob" src="/art/jelly.svg" alt="" style="height:12svh;display:block;opacity:.8;filter:drop-shadow(0 0 16px #5cc8e8);animation-duration:8s"></div>
+    <div class="w-l d-ang" style="--d:36svh;left:58vw;top:70svh"><div class="dd-flip"><img class="bob" src="/art/angler-red.svg" alt="Anglerfish with a glowing lure" style="height:27svh;display:block;max-width:none;animation-duration:7s"></div></div>
+    <div class="w-l d-eel" style="--d:30svh;left:26vw;top:84svh"><img src="/art/eel.svg" alt="Eel" style="height:13svh;display:block;max-width:none;animation:swim 6s ease-in-out infinite alternate"></div>
+    <div class="w-l deskonly" style="--d:40svh;left:-2vw;bottom:-2svh"><img class="sway" src="/art/kelp-dark.svg" alt="" style="height:50svh;display:block;opacity:.7"></div>
+    <div class="d-ph" style="left:5vw"><div class="d-mid"><div class="w-a"><div class="d-in"><div class="d-frame"><img src="/art/shot-midnight.jpg" alt="Gameplay in the Midnight zone: the diver glows inside a shield while an anglerfish lure shines in the dark"></div></div></div></div></div>
+    <div class="d-txt" style="right:8vw"><h2 class="w-t w-h">Bring a light.</h2><p class="w-t w-t2">Below the Twilight zone, your lamp and the glow of the creatures are all you have to see by. Not every glow is friendly.</p></div>
+  </section>
 
-    <!-- BROWSER VERSION. To turn on: set the href and delete the word "hidden". -->
-    <a class="alt" id="play-web" href="/diver-down/play/" hidden>Play in your browser</a>
+  <section id="abyss" class="w-p w-next" aria-label="Abyss" style="z-index:5;background:linear-gradient(#050a20,#0f1f47 24svh,#27457c 42svh);color:#fff">
+    <div class="w-l phoneonly" style="--d:6svh;left:0;right:0;top:0;height:42svh;opacity:.7;background:url(/art/stars.svg) 50% 0/max(100vw,900px) auto repeat-x"></div>
+    <div class="ab-water" style="background:radial-gradient(95svh 85svh at 17% calc(62svh - var(--nl)),#1c5a9c,#0d2f63 42%,rgba(4,10,24,0)),#040a18"></div>
+    <div class="w-l" style="--d:14svh;left:0;right:0;bottom:0;height:var(--fl);overflow:hidden"><div class="ab-floor" style="position:absolute;left:0;top:0;bottom:0;width:calc(100vw + var(--fl)*3.334);background:url(/art/floor.svg) 0 100%/calc(var(--fl)*3.3333) var(--fl) repeat-x"></div><div style="position:absolute;inset:0;-webkit-mask-image:linear-gradient(transparent 20%,#000 66%);mask-image:linear-gradient(transparent 20%,#000 66%);background:linear-gradient(90deg,rgba(4,10,24,.28),rgba(4,10,24,.42) 30%,rgba(4,10,24,.9) 62%)"></div></div>
+    <div class="w-l ab-trash" style="--d:18svh;left:0;right:0;top:0;bottom:0"><img class="pass" src="/art/bag.svg" alt="" style="top:47svh;height:9svh"><img class="pass" src="/art/can.svg" alt="" style="top:66svh;height:7svh;animation-delay:-6s"><img class="pass" src="/art/msg.svg" alt="" style="top:55svh;height:10svh;animation-delay:-11s"></div>
+    <div class="w-l ab-tent" style="--d:70svh"><div style="transform:scaleX(-1)"><img class="sway" src="/art/tentacle-red.svg" alt="A red tentacle reaching for the diver" style="height:100%;display:block;max-width:none;animation-duration:5s"></div></div>
+    <div class="w-l ab-div" style="--d:-16svh"><div style="position:absolute;left:50%;top:50%;width:var(--gl);height:var(--gl);margin:calc(var(--gl)*-.5);border-radius:50%;background:radial-gradient(closest-side,rgba(255,216,90,.42),rgba(255,216,90,.2) 48%,rgba(255,216,90,.09) 50%,rgba(255,216,90,.07) 98%,rgba(255,216,90,0))"></div><div class="bob" style="--r0:-4deg;--r1:7deg;animation-duration:2.400s"><img src="/art/diver.svg" alt="The diver swimming to the right" style="height:19svh;display:block;position:relative"></div><span class="trail" style="top:9svh;width:14px;height:14px"></span><span class="trail" style="top:12svh;width:9px;height:9px;animation-delay:-1.100s"></span><span class="trail" style="top:6svh;width:18px;height:18px;animation-delay:-2s"></span><span class="trail" style="top:14svh;width:12px;height:12px;animation-delay:-2.900s"></span></div>
+    <div class="ab-dark ab-water"></div>
+    <div class="ab-line phoneonly"></div>
+    <div class="w-l ab-eyes" style="--d:22svh"><div style="opacity:.42"><img src="/art/eyes.svg" alt="Two faint green eyes watching from the dark ahead" style="width:100%;display:block;animation:blink 7s ease-in-out infinite"></div></div>
+    <div class="d-c" style="top:12svh"><h2 class="w-t w-h">How deep can you get?</h2><p class="w-t w-t2">Your depth is your score. Beat your own top three dives, or sign in to Google Play Games and take on everyone.</p></div>
+  </section>
 
-    <!-- ONLINE LEADERBOARD. To turn on: set the href and delete the word "hidden". -->
-    <a class="alt" id="leaderboard" href="/diver-down/leaderboard/" hidden>&#127942; Leaderboard</a>
-  </div>
+  <section id="suits" class="w-p w-next" aria-label="Suits and download" style="z-index:6;background:radial-gradient(60% 60% at 50% 44%,#2c7f9c,#124a6d 50%,#08263f);color:#fff">
+    <div style="opacity:.6"><div class="ray" style="left:2%;width:34svh;transform:rotate(16deg);animation-duration:5s"></div>
+    <div class="ray" style="left:20%;width:22svh;transform:rotate(9deg);animation-duration:6.5s"></div>
+    <div class="ray" style="left:40%;width:46svh;transform:rotate(2deg);animation-duration:5.6s"></div>
+    <div class="ray" style="left:62%;width:24svh;transform:rotate(-7deg);animation-duration:7s"></div>
+    <div class="ray" style="left:80%;width:40svh;transform:rotate(-15deg);animation-duration:5.2s"></div></div>
+    <img class="w-l w-band" src="/art/reef-mid.svg" alt="" style="--d:14svh;bottom:10svh;--h:40svh;--q:4.6154;opacity:.6">
+    <img class="w-l w-band d-sand" src="/art/seabed.svg" alt="" style="--d:30svh;bottom:0;--h:max(38svh,290px);--q:5.2174">
+    <div class="w-l deskonly" style="--d:40svh;left:-1vw;bottom:9svh"><img class="sway" src="/art/kelp.svg" alt="" style="height:54svh;display:block"></div><div class="w-l deskonly" style="--d:40svh;right:0;bottom:9svh"><img class="sway" src="/art/kelp.svg" alt="" style="height:46svh;display:block;animation-duration:6.500s"></div>
+    <div class="d-c" style="top:11svh"><h2 class="w-t w-h">Suit up and dive.</h2><p class="w-t w-t2">Spend your coins on new suits to give you an edge in the depths. Unlock enough for the ultimate edge.</p></div>
+    <div class="w-a d-row d-suits" style="position:absolute;z-index:3;left:0;right:0;top:41svh"><figure><img src="/art/s-shark.svg" alt="Sharky suit"><figcaption>Sharky</figcaption></figure><figure><img src="/art/s-mermaid.svg" alt="Mermaid suit"><figcaption>Mermaid</figcaption></figure><figure><img src="/art/s-bio.svg" alt="Bioluminescent suit" style="filter:drop-shadow(0 0 16px #5cf2ff)"><figcaption>Bioluminescent</figcaption></figure><figure><img src="/art/s-abyss.svg" alt="Abyss Walker suit" style="filter:drop-shadow(0 0 14px #a45be0)"><figcaption>Abyss Walker</figcaption></figure><figure><span class="gold"><img src="/art/diver.svg" alt="Golden Diver suit"><i class="glint"></i><svg class="twk" viewBox="0 0 20 20" aria-hidden="true" style="left:-7%;top:12%;width:20%"><path d="M10 0Q11 9 20 10Q11 11 10 20Q9 11 0 10Q9 9 10 0Z" fill="#fff6c8"/></svg><svg class="twk" viewBox="0 0 20 20" aria-hidden="true" style="left:88%;top:44%;width:15%;animation-delay:-1.300s"><path d="M10 0Q11 9 20 10Q11 11 10 20Q9 11 0 10Q9 9 10 0Z" fill="#fff6c8"/></svg><svg class="twk" viewBox="0 0 20 20" aria-hidden="true" style="left:2%;top:64%;width:12%;animation-delay:-2.200s"><path d="M10 0Q11 9 20 10Q11 11 10 20Q9 11 0 10Q9 9 10 0Z" fill="#fff6c8"/></svg></span><figcaption>Golden Diver</figcaption></figure><figure><img src="/art/mystery.svg" alt="A secret unlock" class="bob"><figcaption>???</figcaption></figure></div>
+    <div class="w-t w-t3" style="position:absolute;z-index:4;bottom:58px;left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:7px;padding:0 24px"><a class="w-b w-btn" href="https://play.google.com/store/apps/details?id=com.sneakypetestudios.diverdown" style="min-width:250px;background:#0b1d2e;color:#fff">Get it on Google Play</a><span style="font-size:16px;font-weight:700;color:#0b1d2e">Coming soon to iOS</span><span style="margin-top:-4px;font-size:15px;font-weight:600;color:#0b1d2e;text-align:center;text-wrap:balance">Plays offline. Has ads, with a one-time purchase to remove them.</span></div>
+    <div class="w-foot" style="position:absolute;z-index:4;bottom:14px;left:0;right:0;padding:0 40px 0 32px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;font-size:14px;font-weight:600;color:#0b1d2e"><span class="deskonly">© 2026 Sneaky Pete Studios</span><span style="display:flex;gap:22px"><a href="/privacy/diver-down/">Privacy policy</a><a href="/terms/diver-down/">Terms</a><a href="mailto:contact@sneakypetestudios.com">Contact</a></span></div>
+  </section>
 
-  <p class="about">Guide your diver into the deep, dodge the creatures of the midnight zone, collect trash for the Recycle Center and unlock new skins.</p>
-</main>
-<footer class="dd-foot">&copy; 2026 Sneaky Pete Studios &middot; <a href="/privacy/diver-down/">Privacy policy</a> &middot; <a href="/terms/diver-down/">Terms</a> &middot; <a href="mailto:contact@sneakypetestudios.com">Contact</a></footer>
-<script>
-  // Put the store for the visitor's phone first (Android shows Google Play on top).
-  if (/android/i.test(navigator.userAgent)) {
-    var g = document.getElementById('get'); g.insertBefore(document.getElementById('android'), g.firstChild);
-  }
-</script>
+  <header class="w-head">
+    <a class="w-name" href="/">Sneaky Pete Studios</a>
+    <a class="w-b d-get" href="https://play.google.com/store/apps/details?id=com.sneakypetestudios.diverdown">Get the game</a>
+  </header>
+  <div class="dots" role="group" aria-label="Depth"><button type="button" data-go="surface" aria-label="Surface" aria-current="true"><span></span></button>
+    <button type="button" data-go="sunlit" aria-label="Sunlit" aria-current="false"><span></span></button>
+    <button type="button" data-go="twilight" aria-label="Twilight" aria-current="false"><span></span></button>
+    <button type="button" data-go="midnight" aria-label="Midnight" aria-current="false"><span></span></button>
+    <button type="button" data-go="abyss" aria-label="Abyss" aria-current="false"><span></span></button>
+    <button type="button" data-go="suits" aria-label="Suits" aria-current="false"><span></span></button></div>
+  <button type="button" class="w-down" data-go="next" aria-label="Dive to the next screen"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9L13 17L21 9"/></svg></button>
+</div>
+<script src="/screens.js" onerror="document.documentElement.className = ''"></script>
 </body>
 </html>

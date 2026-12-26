@@ -1,6 +1,7 @@
 These font files are distributed under the SIL Open Font License, Version 1.1
-(https://openfontlicense.org). They are latin subsets downloaded from Google Fonts.
+(https://openfontlicense.org). They are latin subsets of the Google Fonts versions.
 
 - Space Grotesk: Copyright 2020 The Space Grotesk Project Authors (https://github.com/floriankarsten/space-grotesk)
 - Inter: Copyright 2020 The Inter Project Authors (https://github.com/rsms/inter)
 - JetBrains Mono: Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono)
+- Figtree: Copyright 2022 The Figtree Project Authors (https://github.com/erikdkennedy/figtree). Full license text in figtree-OFL.txt
