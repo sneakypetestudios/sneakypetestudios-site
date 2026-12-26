@@ -213,7 +213,7 @@
   }
   .hd-puf {
     right: 9vw;
-    top: 25svh;
+    top: max(29svh, 204px);
   }
   .hd-puf img {
     height: calc(17 * var(--u));
