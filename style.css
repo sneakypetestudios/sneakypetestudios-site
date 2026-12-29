@@ -74,6 +74,44 @@ h1 {
   display: flex;
   gap: 32px;
 }
+/* Speaker button (sound.js), on the privacy and terms pages. While the sound is on it stays in view, so it can always be turned off. */
+.w-snd {
+  position: absolute;
+  top: 10px;
+  right: 24px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(11, 29, 46, 0.55);
+  color: #fff;
+  cursor: pointer;
+}
+.w-snd:hover {
+  background: rgba(11, 29, 46, 0.85);
+}
+.w-snd:focus-visible {
+  border-radius: 50%;
+}
+.w-snd[aria-pressed="true"] {
+  position: fixed;
+  background: rgba(11, 29, 46, 0.85);
+}
+.w-snd[hidden],
+.w-snd .s-on,
+.w-snd[aria-pressed="true"] .s-off {
+  display: none;
+}
+.w-snd[aria-pressed="true"] .s-on {
+  display: inline;
+}
+[data-sounds] .links {
+  margin-right: 60px;
+}
 .foot {
   position: absolute;
   z-index: 3;
@@ -746,6 +784,12 @@ tbody td {
   .head {
     padding: 0 24px;
   }
+  .w-snd {
+    right: 12px;
+  }
+  [data-sounds] .links {
+    margin-right: 48px;
+  }
   .links a + a,
   .deep .school {
     display: none;
@@ -865,6 +909,17 @@ tbody td {
   }
   .title {
     top: 43vh;
+  }
+}
+@media (max-width: 350px) {
+  .head {
+    padding: 0 14px;
+  }
+  .w-snd {
+    right: 6px;
+  }
+  [data-sounds] .links {
+    margin-right: 44px;
   }
 }
 /* Short windows, such as a phone held sideways: fixed positions, and the page scrolls */

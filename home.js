@@ -21,7 +21,24 @@
     hush();
   }
 
-  if (page.contains('intro')) start();
+  // Arriving with the sound already on, such as from the Diver Down page: hold on the empty jungle for a moment so picture and
+  // sound begin together. If the browser wants a tap first, or the file is slow, the intro plays without its sound.
+  async function startWithSound() {
+    page.remove('intro');
+    page.add('pre');
+    const ready = await Promise.race([
+      sound.carriedOn.then(() => sound.load('intro')),
+      new Promise((ok) => setTimeout(ok, 1200)),
+    ]);
+    if (!page.contains('pre')) return; // swiped away or already started
+    start();
+    if (ready) play();
+  }
+
+  if (page.contains('intro')) {
+    if (sound && sound.carriedOn && !matchMedia('(prefers-reduced-motion: reduce)').matches) startWithSound();
+    else start();
+  }
   root.addEventListener('screen', stop);
 
   // Any click ends the intro; clicking the sloth afterwards plays it again.
