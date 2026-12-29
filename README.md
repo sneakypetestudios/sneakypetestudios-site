@@ -11,7 +11,7 @@ Static site for Sneaky Pete Studios, served by GitHub Pages with the custom doma
 - `/deep-diver/` and `/privacy/deep-diver/` redirects from the game's old name (Deep Diver); keep them so old links and early kiosk QR codes still work
 
 ## Adding a new app
-Copy `privacy/diver-down/` to `privacy/<app-slug>/` and `terms/diver-down/` to `terms/<app-slug>/`, edit them, and add a screen to `index.html` and a card to `privacy/index.html` and `terms/index.html`.
+Copy `privacy/diver-down/` to `privacy/<app-slug>/` and `terms/diver-down/` to `terms/<app-slug>/`, edit them, and add a screen to `index.html` and the app to `privacy/index.html` and `terms/index.html`.
 
 ## When Diver Down's data use changes
 The privacy policy (Dec 4, 2026) covers AdMob interstitials with Google's consent message, RevenueCat + store purchases, Play Games cloud save, and the public Play Games leaderboard (Dec 6). It says the game is not directed at under-13s, so set Play Console's Target audience to 13+. Update `privacy/diver-down/index.html` **before** shipping a build that adds a rewarded ad network, analytics, crash reporting, Game Center cloud save, or tracking on iOS, bump "Last updated", and update the Play Data safety form and App Store privacy label to match.
@@ -27,10 +27,11 @@ These two are full-screen "swipe" pages: each swipe, scroll or arrow key moves o
 - **Not on the page:** the browser version and online leaderboard. Add their links when those pages exist.
 - **Share previews:** `/img/share-home.jpg` and `/img/share-diver-down.jpg` are 1200 x 630 screenshots of the first screens. Retake them if those screens change.
 
-## Design system for the other pages ("Midnight Dive")
-The privacy, terms, delete-data and 404 pages use `style.css`.
-All colors, fonts, spacing and radii are CSS custom properties at the top of `style.css` (`--color-*`, `--font-*`, `--space-*`, `--radius-*`). Use those instead of raw values.
-- **Colors:** Navy `#0b1d2e` background (also the `theme-color`), Panel `#12293f` cards, Line `#24425e` borders, Brass `#e7b14a` for buttons and links (never body text), Sonar `#5cc8e8` for small labels.
-- **Fonts:** Space Grotesk (headings), Inter (body), JetBrains Mono (labels/tags). They're self-hosted in `/fonts` (latin subset) so pages make no requests to Google; keep it that way, since the privacy policy doesn't mention a font service.
-- **Components:** `.btn .btn-primary`, `.btn .btn-secondary`, `.tag`, `.tag-brass`, `.card`, `.eyebrow`. Pages keep a 720px reading width. `.hero`, `.game`, `.panel` and `.wide` belong to the old home page and are no longer used.
-- **Logo:** the white sloth on Navy.
+## Privacy, terms, delete-data and 404 pages
+These use `style.css` (no JavaScript), with the same Figtree font and `/art` drawings as the home and Diver Down pages. The class on `<body>` picks the scene:
+- **`doc sea`** (privacy policy) starts at the surface with the boat, **`doc deep`** (terms) goes down to the Abyss, and **`doc tidy`** (delete-data) has the recycling machine. Add `bed` for the pages that end on the seabed.
+- **`list night`** and **`list day`** are the privacy and terms lists. The hanging sign holds one app, so its layout needs a change when a second app is added.
+- **`lost`** is the 404 page.
+- **"On this page":** each long page lists its headings twice, in `.toc` (wide screens) and `.jump` (phones). When you add, rename or remove a heading, update its `id` and both lists.
+- **Printing** drops the scenery and menus and uses black text.
+- The font is self-hosted so pages make no requests to Google; keep it that way, since the privacy policy doesn't mention a font service.
