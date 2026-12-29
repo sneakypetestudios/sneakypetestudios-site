@@ -1,18 +1,21 @@
-// Sound for the home page and the Diver Down page: a looping background for each screen that fades into the next one, and a swipe sound.
-// Everything stays silent, and nothing is downloaded, until the speaker button is pressed. That choice lasts for the visit (this tab), across both pages.
+// Sound for the home and Diver Down pages: a looping background for each screen that fades into the next one, and a swipe sound.
+// The privacy and terms pages name their backgrounds in data-sounds on <body>, top to bottom: scrolling fades from one to the next.
+// Everything stays silent, and nothing is downloaded, until the speaker button is pressed. That choice lasts for the visit (this tab), across all of these pages.
 // Each screen plays /audio/<screen id>.mp3. home.js uses window.siteSound to add the intro's sound.
 (() => {
-  const AMBIENT = 0.6, SWIPE = 0.5;
   const FADE_IN = 0.8, FADE_OUT = 1.1; // seconds to get about two thirds of the way; the whole change takes about 3 s
   const LOOP_FROM = 0.5, LOOP_LENGTH = 20; // every background repeats exactly after 20 s, so this skips the gap mp3 adds at the ends
   const DRY = ['studio', 'contact']; // screens above water
-  const root = document.querySelector('.w-root');
+  const reading = document.body.dataset.sounds; // set on the privacy and terms pages
+  const AMBIENT = reading ? 0.4 : 0.6, SWIPE = 0.5; // quieter behind a long read
+  const root = reading ? document.body : document.querySelector('.w-root');
   const speaker = root.querySelector('.w-snd');
-  const screens = [...root.querySelectorAll('.w-p')].map((s) => s.id);
+  const screens = reading ? reading.split(' ') : [...root.querySelectorAll('.w-p')].map((s) => s.id);
   const Context = window.AudioContext || window.webkitAudioContext;
-  if (!Context) { speaker.hidden = true; return; }
+  speaker.hidden = !Context;
+  if (!Context) return;
   const files = {}, playing = {};
-  let ctx, out, ambient, on = false, at = root.dataset.at, sleep, endSwipe;
+  let ctx, out, ambient, on = false, at = reading ? screens[0] : root.dataset.at, sleep, endSwipe;
 
   // carriedOn settles once sound that was on when the visitor arrived is running again. It's missing if the sound was off.
   let carried;
@@ -97,6 +100,20 @@
     endSwipe = play(buffer, SWIPE);
   });
 
+  // Each background covers an equal share of the page. Small moves around a border don't flip it back and forth.
+  function follow() {
+    const room = document.documentElement.scrollHeight - innerHeight;
+    const place = room > 0 ? Math.max(0, Math.min(1, scrollY / room)) * screens.length : 0;
+    const i = screens.indexOf(at);
+    if (place > i - 0.08 && place < i + 1.08) return;
+    at = screens[Math.min(screens.length - 1, Math.floor(place))];
+    if (on) mix();
+  }
+  if (reading && screens.length > 1) {
+    follow();
+    addEventListener('scroll', follow, { passive: true });
+  }
+
   function remember(value) {
     try { sessionStorage.setItem('sound', value); } catch { /* private browsing */ }
   }
@@ -118,7 +135,7 @@
     if (on) {
       ctx.resume();
       fade(out.gain, 1, 0.1);
-      for (const way of ['down', 'up']) for (const kind of ['water', 'air']) if (kind === 'water' || screens.includes('studio')) load('swipe-' + kind + '-' + way);
+      if (!reading) for (const way of ['down', 'up']) for (const kind of ['water', 'air']) if (kind === 'water' || screens.includes('studio')) load('swipe-' + kind + '-' + way);
       mix();
     } else if (ctx) {
       fade(out.gain, 0, 0.15);

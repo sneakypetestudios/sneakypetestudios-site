@@ -19,7 +19,7 @@ The privacy policy (Dec 4, 2026) covers AdMob interstitials with Google's consen
 ## Home page and Diver Down page
 These two are full-screen "swipe" pages: each swipe, scroll or arrow key moves one screen. They're plain HTML, CSS and JavaScript with no build step.
 - **Files:** `screens.css` and `screens.js` run both pages, and `sound.js` adds their sound. `home.css` and `home.js` add the home page's art and ninja sloth intro. `diver-down/diver-down.css` adds the Diver Down page's art. The drawings are in `/art` and the sounds in `/audio`.
-- **Sound:** off until the visitor presses the speaker button (browsers block it before a click), then on for the rest of the visit across both pages. Each screen loops `/audio/<screen id>.mp3` and crossfades into the next, so a new screen needs a file with its `id`. Each file is a 20 s loop plus its first second again, because `sound.js` loops from 0.5 s to 20.5 s to skip the gap mp3 adds. Swipes between two screens above water (`DRY` in `sound.js`) play `swipe-air-*`; all others play `swipe-water-*`. Volumes and fade times are at the top of `sound.js`.
+- **Sound:** off until the visitor presses the speaker button (browsers block it before a click), then on for the rest of the visit, including on the privacy and terms pages. Each screen loops `/audio/<screen id>.mp3` and crossfades into the next, so a new screen needs a file with its `id`. Each file is a 20 s loop plus its first second again, because `sound.js` loops from 0.5 s to 20.5 s to skip the gap mp3 adds. Swipes between two screens above water (`DRY` in `sound.js`) play `swipe-air-*`; all others play `swipe-water-*`. Volumes and fade times are at the top of `sound.js`.
 - **Screens:** each `<section class="w-p">` is one screen, and its `id` is what the dots and the Contact menu link point to with `data-go`. The Diver Down menu link opens its own page. To add one, add the section, a dot, and a menu link if it needs one, and raise the `z-index` of the screens after it. Links such as `/#work` and `/#contact` open on that screen; the menus on the privacy, terms and 404 pages use them.
 - **Sizes:** use `svh`, not `vh`, so nothing hides behind a phone's address bar. Check changes on a small phone (360 x 560) and a phone held sideways (667 x 331) too.
 - **Without JavaScript** the screens stack up and scroll. With "reduce motion" on, nothing moves.
@@ -29,10 +29,11 @@ These two are full-screen "swipe" pages: each swipe, scroll or arrow key moves o
 - **Share previews:** `/img/share-home.jpg` and `/img/share-diver-down.jpg` are 1200 x 630 screenshots of the first screens. Retake them if those screens change.
 
 ## Privacy, terms, delete-data and 404 pages
-These use `style.css` (no JavaScript), with the same Figtree font and `/art` drawings as the home and Diver Down pages. The class on `<body>` picks the scene:
+These use `style.css`, and only the privacy and terms pages have any JavaScript (`sound.js`), with the same Figtree font and `/art` drawings as the home and Diver Down pages. The class on `<body>` picks the scene:
 - **`doc sea`** (privacy policy) starts at the surface with the boat, **`doc deep`** (terms) goes down to the Abyss, and **`doc tidy`** (delete-data) has the recycling machine. Add `bed` for the pages that end on the seabed.
 - **`list night`** and **`list day`** are the privacy and terms lists. The hanging sign holds one app, so its layout needs a change when a second app is added.
 - **`lost`** is the 404 page.
 - **"On this page":** each long page lists its headings twice, in `.toc` (wide screens) and `.jump` (phones). When you add, rename or remove a heading, update its `id` and both lists.
+- **Sound:** `data-sounds` on `<body>` lists the page's backgrounds from top to bottom, by file name in `/audio`, and scrolling fades from one to the next. The lists play one each. The delete-data and 404 pages are silent.
 - **Printing** drops the scenery and menus and uses black text.
 - The font is self-hosted so pages make no requests to Google; keep it that way, since the privacy policy doesn't mention a font service.
