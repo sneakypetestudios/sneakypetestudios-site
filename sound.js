@@ -14,7 +14,10 @@
   const files = {}, playing = {};
   let ctx, out, ambient, on = false, at = root.dataset.at, sleep, endSwipe;
 
-  const sound = window.siteSound = { get on() { return on; }, load, play, duck };
+  // carriedOn settles once sound that was on when the visitor arrived is running again. It's missing if the sound was off.
+  let carried;
+  const carriedOn = wanted() ? new Promise((ok) => { carried = ok; }) : undefined;
+  window.siteSound = { get on() { return on; }, load, play, duck, carriedOn };
 
   // Gives null if the file can't be loaded or played, and tries again the next time it's wanted.
   function load(name) {
@@ -143,6 +146,7 @@
     ctx.removeEventListener('statechange', started);
     GESTURES.forEach((g) => removeEventListener(g, carryOn, true));
     if (!on && wanted()) set(true);
+    carried();
   }
   if (wanted()) {
     GESTURES.forEach((g) => addEventListener(g, carryOn, true));
