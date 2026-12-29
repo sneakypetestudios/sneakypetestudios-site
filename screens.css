@@ -239,6 +239,60 @@ a:hover {
     opacity 0.4s,
     visibility 0.4s;
 }
+/* Speaker button (sound.js). It says "Sound" on the first screen, and moves up on the last one to clear the footer. */
+.w-snd {
+  position: absolute;
+  z-index: 9;
+  left: 20px;
+  bottom: 14px;
+  height: 48px;
+  min-width: 48px;
+  box-sizing: border-box;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  border: 0;
+  border-radius: 24px;
+  background: rgba(11, 29, 46, 0.55);
+  color: #fff;
+  font:
+    600 15px Figtree,
+    -apple-system,
+    sans-serif;
+  cursor: pointer;
+  transition: transform 0.95s cubic-bezier(0.7, 0, 0.2, 1);
+}
+.w-snd[hidden] {
+  display: none;
+}
+.w-snd:hover {
+  background: rgba(11, 29, 46, 0.85);
+}
+.w-snd span {
+  max-width: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition:
+    max-width 0.5s ease,
+    opacity 0.3s ease;
+}
+[data-at="studio"] .w-snd[aria-pressed="false"] span,
+[data-at="surface"] .w-snd[aria-pressed="false"] span {
+  max-width: 70px;
+  padding: 0 6px 0 8px;
+  opacity: 1;
+}
+[data-at="contact"] .w-snd,
+[data-at="suits"] .w-snd {
+  transform: translateY(-38px);
+}
+.w-snd .s-on,
+.w-snd[aria-pressed="true"] .s-off {
+  display: none;
+}
+.w-snd[aria-pressed="true"] .s-on {
+  display: inline;
+}
 
 .dots {
   position: absolute;
@@ -314,6 +368,12 @@ a:hover {
   .dots {
     right: 0;
   }
+  .w-snd {
+    left: 12px;
+  }
+  [data-at="contact"] .w-snd {
+    transform: translateY(-62px);
+  }
   .w-h {
     font-size: clamp(38px, 11vw, 72px);
   }
@@ -323,9 +383,12 @@ a:hover {
     padding: 0 20px;
   }
 }
-/* Phones held sideways: no room for the arrow */
+/* Phones held sideways: no room for the arrow or the word "Sound" */
 @media (max-height: 440px) {
   .w-down {
+    display: none;
+  }
+  .w-root .w-snd span {
     display: none;
   }
 }
@@ -356,6 +419,7 @@ html:not(.js) .w-p .w-a {
   transform: none;
 }
 html:not(.js) .dots,
+html:not(.js) .w-snd,
 html:not(.js) .w-down {
   display: none;
 }
