@@ -104,6 +104,16 @@ a:hover {
   font-weight: 600;
   text-decoration: none;
 }
+/* Google's own badge file. Its see-through edge is the clear space Google asks for (a quarter of
+   the badge's height), so don't crop it, recolor it or put anything over that edge. */
+.w-badge {
+  display: block;
+}
+.w-badge img {
+  display: block;
+  width: 215px;
+  height: auto;
+}
 .w-h {
   margin: 0;
   font-size: clamp(42px, min(6.4vw, 10svh), 88px);

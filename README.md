@@ -34,7 +34,7 @@ These two are full-screen "swipe" pages: each swipe, scroll or arrow key moves o
 - **Sizes:** use `svh`, not `vh`, so nothing hides behind a phone's address bar. Check changes on a small phone (360 x 560) and a phone held sideways (667 x 331) too.
 - **Without JavaScript** the screens stack up and scroll. With "reduce motion" on, nothing moves.
 - **Font:** Figtree, self-hosted. **Colors:** Navy `#0b1d2e` for buttons and dark text, white on the sea and night scenes.
-- **Store links:** Google Play is live, and its button must stay on the first screen of a phone. The iPhone app isn't out yet: search `diver-down/index.html` for "Coming soon to iOS" (first and last screens) and put the App Store link there when it is.
+- **Store links:** Google Play is live, and its button must stay on the first screen of a phone. Both pages use Google's official badge, `/img/google-play-badge.png` (from play.google.com, unaltered). Its transparent edge is the clear space Google requires, so don't crop it. The iPhone app isn't out yet: search `diver-down/index.html` for "Coming soon to iOS" (first and last screens) and put the App Store link there when it is. Apple has no "coming soon" badge (only download and pre-order), so it stays as text until then. When both badges show, Apple wants its black badge listed first and Google wants its badge at least as large.
 - **Not on the page:** the browser version and online leaderboard. Add their links when those pages exist.
 - **Share previews:** `/img/share-home.jpg` and `/img/share-diver-down.jpg` are 1200 x 630 screenshots of the first screens. Retake them if those screens change.
 

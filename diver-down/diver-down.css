@@ -708,6 +708,9 @@ html:not(.js) .d-get {
 
 /* Short phones held upright, such as an iPhone SE: keep the suits clear of the Google Play button. */
 @media (max-aspect-ratio: 4/5) and (max-height: 640px) {
+  .w-badge img {
+    width: 185px;
+  }
   #suits .d-c {
     top: 62px;
   }
@@ -728,6 +731,9 @@ html:not(.js) .d-get {
 }
 /* Phones held sideways */
 @media (min-aspect-ratio: 4/5) and (max-height: 440px) {
+  .w-badge img {
+    width: 162px;
+  }
   .su-t {
     top: 40svh;
   }
@@ -749,7 +755,6 @@ html:not(.js) .d-get {
   }
   #suits .w-t3 {
     bottom: 34px !important;
-    gap: 3px !important;
   }
   #suits .w-foot {
     bottom: 6px !important;
