@@ -1,4 +1,4 @@
-// What moves on the Roundout page: habits that check themselves off, reminder tones, the spoken sample and the themes.
+// What moves on the Roundout page: the trailer window, habits that check themselves off, reminder tones, the spoken sample and the themes.
 // screens.js moves between the screens and sends a "screen" event each time.
 (() => {
   const root = document.querySelector('.w-root');
@@ -152,6 +152,27 @@
   }
   play.addEventListener('click', sample);
   addEventListener('pagehide', quiet);
+
+  // Trailer: a window over the dimmed page. The player loads from YouTube when it opens and is removed when it closes, which
+  // also stops its sound. Without this script, or in a browser without <dialog>, the button is a link to the video on YouTube.
+  const watch = root.querySelector('.watch'), trailer = document.querySelector('.trailer');
+  watch.addEventListener('click', (e) => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey || !trailer.showModal) return;
+    e.preventDefault();
+    const player = document.createElement('iframe');
+    player.title = 'Roundout trailer';
+    player.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
+    player.allowFullscreen = true;
+    player.referrerPolicy = 'strict-origin-when-cross-origin'; // YouTube won't play without it
+    player.src = `https://www.youtube-nocookie.com/embed/${watch.pathname.slice(1)}?autoplay=1&playsinline=1&rel=0`;
+    trailer.firstElementChild.append(player);
+    trailer.showModal();
+  });
+  // The X and anywhere outside the video close it. So does Escape, which the browser handles.
+  trailer.addEventListener('click', (e) => { if (e.target === trailer || e.target.closest('button')) trailer.close(); });
+  trailer.addEventListener('close', () => trailer.querySelector('iframe').remove());
+  // Keeps screens.js from changing the screen behind it.
+  addEventListener('keydown', (e) => { if (trailer.open) e.stopImmediatePropagation(); }, true);
 
   function arrive() {
     stop();

@@ -364,6 +364,92 @@ html {
   font-weight: 700;
   transition: background 0.5s;
 }
+.r-cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.4svh;
+  margin-top: 3svh;
+  font-size: 16px;
+  font-weight: 600;
+  color: #d5dae1;
+}
+.watch {
+  gap: 9px;
+  min-height: 46px;
+  border-radius: 23px;
+  text-decoration: none;
+}
+.watch:hover {
+  color: var(--on);
+  background: var(--l);
+}
+.watch:focus-visible {
+  outline-color: #fff;
+}
+.watch svg {
+  width: 16px;
+  height: 16px;
+}
+/* The trailer window. Its margins leave room for the close button, and a strip of dimmed page to click. */
+.trailer {
+  box-sizing: border-box;
+  width: min(100vw - 32px, 1120px, (100svh - 128px) * 16 / 9);
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  overflow: visible;
+  background: none;
+  color: #fff;
+}
+.trailer::backdrop {
+  background: rgba(5, 8, 12, 0.84);
+}
+.trailer[open],
+.trailer[open]::backdrop {
+  animation: dim 0.3s ease-out;
+}
+@keyframes dim {
+  from {
+    opacity: 0;
+  }
+}
+.trailer div {
+  aspect-ratio: 16 / 9;
+  border-radius: 20px;
+  background: #000;
+  box-shadow:
+    0 0 0 1px #3b424d,
+    0 30px 80px rgba(0, 0, 0, 0.6);
+}
+.trailer iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 20px;
+}
+.trailer button {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 8px);
+  width: 48px;
+  height: 48px;
+  padding: 11px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+  color: inherit;
+  cursor: pointer;
+}
+.trailer button:hover {
+  background: rgba(255, 255, 255, 0.26);
+}
+.trailer button svg {
+  display: block;
+}
 .fi > div {
   width: 9.5svh;
   height: 9.5svh;
@@ -1123,7 +1209,9 @@ html {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .talk .wave i {
+  .talk .wave i,
+  .trailer[open],
+  .trailer[open]::backdrop {
     animation: none;
   }
   .halo,
@@ -1239,6 +1327,26 @@ html {
     min-height: 30px;
     padding: 0 14px;
     font-size: 13px;
+  }
+  .r-in .r-word {
+    width: 17svh;
+    margin-bottom: 1.6svh;
+  }
+  .r-in .r-cta {
+    margin-top: 1.4svh !important;
+    gap: 3px;
+    font-size: 12px;
+    line-height: 1.25;
+  }
+  /* The close button goes beside the video, not above it */
+  .trailer {
+    width: min(100vw - 144px, (100svh - 24px) * 16 / 9);
+  }
+  .trailer button {
+    right: auto;
+    left: calc(100% + 10px);
+    bottom: auto;
+    top: 0;
   }
   .r-tx {
     top: 58px;
