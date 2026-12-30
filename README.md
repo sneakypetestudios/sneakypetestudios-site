@@ -8,16 +8,18 @@ Static site for Sneaky Pete Studios, served by GitHub Pages with the custom doma
 - `/privacy/diver-down/` Diver Down privacy policy (the URL used in App Store Connect and Google Play)
 - `/terms/` list of app terms of service
 - `/terms/diver-down/` Diver Down terms of service (the URL for Play Console, Google Auth Platform and App Store Connect)
-- `/privacy/roundout/`, `/terms/roundout/` and `/support/roundout/` Roundout's pages. Nothing on the site links to them yet, see "Roundout" below
+- `/roundout/`, `/privacy/roundout/`, `/terms/roundout/` and `/support/roundout/` Roundout's pages. Nothing else on the site links to them yet, see "Roundout" below
 - `/deep-diver/` and `/privacy/deep-diver/` redirects from the game's old name (Deep Diver); keep them so old links and early kiosk QR codes still work
 
 ## Adding a new app
 Copy `privacy/diver-down/` to `privacy/<app-slug>/` and `terms/diver-down/` to `terms/<app-slug>/`, edit them, and add a screen to `index.html` and the app to `privacy/index.html` and `terms/index.html`.
 
 ## Roundout
-Its privacy, terms and support pages are live for App Review and Google Play, but Roundout isn't announced (Pete, December 29, 2026). So nothing else on the site links to them or names the app, and each has a `noindex` line that keeps it out of search results. They are still public: anyone with the address can open them.
-- **Keep the addresses.** The iPhone and Android apps link to the privacy and terms pages, and `/support/roundout/` is the App Store Support URL.
-- **When Roundout is announced:** delete the `noindex` line in all three, and add the app to `privacy/index.html` and `terms/index.html`.
+Its page and its privacy, terms and support pages are live for App Review and Google Play, but Roundout isn't announced (Pete, December 29, 2026). So nothing else on the site links to them or names the app, and each has a `noindex` line that keeps it out of search results. They are still public: anyone with the address can open them.
+- **Keep the addresses.** The iPhone and Android apps link to the privacy and terms pages, and `/support/roundout/` is the App Store Support URL. `/roundout/` is the Marketing URL.
+- **When Roundout is announced:** delete the `noindex` line in all four, link `/roundout/` from the home page, and add the app to `privacy/index.html` and `terms/index.html`.
+- **When it's in the stores:** replace "Coming soon" in `roundout/index.html` (first screen, header, description and share text) with the store links.
+- **The `/roundout/` page** is a swipe page like Diver Down's, with `screens.css` and `screens.js` plus its own `roundout/roundout.css` and `roundout/roundout.js`. One halo stays on screen and moves between seven screens. It has no `sound.js`: only Play sample makes sound, with the app's chime (`/audio/roundout-chime.mp3`) and a voice from the visitor's own device. The theme colors and reminder lines are the app's (`Theme.swift`, `MessageCatalog.swift`), and the last screen says what is free, so check those when the app changes. `/img/share-roundout.jpg` is a screenshot of the first screen.
 - **When the app changes:** update the privacy policy before that version ships, and its date. The support answers use the same words as the app's own help page (`ProblemHelp.swift`).
 
 ## When Diver Down's data use changes
