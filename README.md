@@ -8,10 +8,17 @@ Static site for Sneaky Pete Studios, served by GitHub Pages with the custom doma
 - `/privacy/diver-down/` Diver Down privacy policy (the URL used in App Store Connect and Google Play)
 - `/terms/` list of app terms of service
 - `/terms/diver-down/` Diver Down terms of service (the URL for Play Console, Google Auth Platform and App Store Connect)
+- `/privacy/roundout/`, `/terms/roundout/` and `/support/roundout/` Roundout's pages. Nothing on the site links to them yet, see "Roundout" below
 - `/deep-diver/` and `/privacy/deep-diver/` redirects from the game's old name (Deep Diver); keep them so old links and early kiosk QR codes still work
 
 ## Adding a new app
 Copy `privacy/diver-down/` to `privacy/<app-slug>/` and `terms/diver-down/` to `terms/<app-slug>/`, edit them, and add a screen to `index.html` and the app to `privacy/index.html` and `terms/index.html`.
+
+## Roundout
+Its privacy, terms and support pages are live for App Review and Google Play, but Roundout isn't announced (Pete, December 29, 2026). So nothing else on the site links to them or names the app, and each has a `noindex` line that keeps it out of search results. They are still public: anyone with the address can open them.
+- **Keep the addresses.** The iPhone and Android apps link to the privacy and terms pages, and `/support/roundout/` is the App Store Support URL.
+- **When Roundout is announced:** delete the `noindex` line in all three, and add the app to `privacy/index.html` and `terms/index.html`.
+- **When the app changes:** update the privacy policy before that version ships, and its date. The support answers use the same words as the app's own help page (`ProblemHelp.swift`).
 
 ## When Diver Down's data use changes
 The privacy policy (Dec 4, 2026) covers AdMob interstitials with Google's consent message, RevenueCat + store purchases, Play Games cloud save, and the public Play Games leaderboard (Dec 6). It says the game is not directed at under-13s, so set Play Console's Target audience to 13+. Update `privacy/diver-down/index.html` **before** shipping a build that adds a rewarded ad network, analytics, crash reporting, Game Center cloud save, or tracking on iOS, bump "Last updated", and update the Play Data safety form and App Store privacy label to match.
@@ -29,8 +36,8 @@ These two are full-screen "swipe" pages: each swipe, scroll or arrow key moves o
 - **Share previews:** `/img/share-home.jpg` and `/img/share-diver-down.jpg` are 1200 x 630 screenshots of the first screens. Retake them if those screens change.
 
 ## Privacy, terms, delete-data and 404 pages
-These use `style.css`, and only the privacy and terms pages have any JavaScript (`sound.js`), with the same Figtree font and `/art` drawings as the home and Diver Down pages. The class on `<body>` picks the scene:
-- **`doc sea`** (privacy policy) starts at the surface with the boat, **`doc deep`** (terms) goes down to the Abyss, and **`doc tidy`** (delete-data) has the recycling machine. Add `bed` for the pages that end on the seabed.
+These use `style.css`, and only Diver Down's privacy and terms pages and the two lists have any JavaScript (`sound.js`), with the same Figtree font and `/art` drawings as the home and Diver Down pages. The class on `<body>` picks the scene:
+- **`doc sea`** (privacy policy) starts at the surface with the boat, **`doc deep`** (terms) goes down to the Abyss, and **`doc tidy`** (delete-data) has the recycling machine. **`doc rings`** (Roundout's pages) has the app's rings and is silent. Add `bed` for the pages that end on the seabed.
 - **`list night`** and **`list day`** are the privacy and terms lists. The hanging sign holds one app, so its layout needs a change when a second app is added.
 - **`lost`** is the 404 page.
 - **"On this page":** each long page lists its headings twice, in `.toc` (wide screens) and `.jump` (phones). When you add, rename or remove a heading, update its `id` and both lists.
