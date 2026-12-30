@@ -1,6 +1,7 @@
 /* Privacy, terms, delete-data and 404 pages. The home and Diver Down pages use screens.css.
    body.doc is a long reading page: a drawn scene at the top, then the water deepens to the scene at the bottom.
-     .sea (privacy) starts at the surface, .deep (terms) ends in the Abyss, .tidy (delete-data) has the recycling machine.
+     .sea (privacy) starts at the surface, .deep (terms) ends in the Abyss, .tidy (delete-data) has the recycling machine,
+     .rings (Roundout) has the app's rings.
    body.list is one screen in the jungle with an app sign hanging in it: .night (privacy) or .day (terms).
    body.lost is the 404 page. */
 @font-face {
@@ -494,6 +495,31 @@ tbody td {
   top: 206px;
 }
 
+/* Roundout's pages: the app's rings on near-black, lit in their colors */
+.rings {
+  background: #0e1217;
+}
+.rings .art {
+  background:
+    radial-gradient(720px 520px at 14% 0, rgba(255, 138, 42, 0.26), rgba(255, 138, 42, 0)),
+    radial-gradient(720px 560px at 88% 40px, rgba(47, 155, 255, 0.24), rgba(47, 155, 255, 0)),
+    radial-gradient(900px 620px at 100% 100%, rgba(155, 123, 255, 0.22), rgba(155, 123, 255, 0)),
+    radial-gradient(900px 520px at 0 100%, rgba(61, 220, 107, 0.14), rgba(61, 220, 107, 0));
+}
+.rings .halo {
+  left: 50%;
+  top: 64px;
+  height: 104px;
+  margin-left: -52px;
+}
+.rings .hero h1,
+.rings .hero p {
+  text-shadow: none;
+}
+.rings .end {
+  height: 130px;
+}
+
 /* ---------- App lists ---------- */
 .list {
   height: 100vh;
@@ -870,6 +896,14 @@ tbody td {
     right: 8vw;
     bottom: 130px;
     width: 170px;
+  }
+  .rings .halo {
+    top: 66px;
+    height: 62px;
+    margin-left: -31px;
+  }
+  .rings .end {
+    height: 150px;
   }
   .tidy .hero {
     height: 356px;
